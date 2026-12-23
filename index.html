@@ -59,8 +59,12 @@ h1{font:900 clamp(2.5rem,6.1vw,4.5rem)/1.02 Poppins,sans-serif;text-transform:up
 .tool>*{padding:28px;min-width:0}
 .tasks{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin-bottom:20px}
 .tasks legend,label{font-weight:600;color:var(--navy);display:block;margin-bottom:6px;padding:0}
-input,select{width:100%;font:400 1rem Inter,sans-serif;color:var(--navy);background:#fff;border:2px solid #6d7aa8;border-radius:10px;padding:11px 12px;min-height:46px;margin-bottom:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;font:400 1rem Inter,sans-serif;color:var(--navy);background:#fff;border:2px solid #6d7aa8;border-radius:10px;padding:11px 12px;min-height:46px;margin-bottom:16px}
+textarea{display:block;resize:vertical;line-height:1.5}#fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}#fields>div{grid-column:1/-1;min-width:0}#fields>.half{grid-column:auto}
+.tabs{display:flex;gap:8px;margin:30px 0 0 24px;position:relative;z-index:1}
+.tabs button{font-weight:700;font-size:1.05rem;background:#fff;border:4px solid var(--navy);border-bottom:0;border-radius:16px 16px 0 0;padding:11px 24px;cursor:pointer;min-height:48px}
+.tabs button[aria-pressed=true]{background:var(--yel)!important;color:var(--navy)}
+.tabs+.tool{margin-top:0}#use{font-weight:600;color:var(--navy)}.tip{margin-top:8px}
 .out{background:#eaf2ff;border-left:4px solid var(--navy);display:flex;flex-direction:column}
 #res{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--navy);flex:1;margin:10px 0 20px;min-height:230px}
 .out .btn{align-self:flex-start}
@@ -84,7 +88,7 @@ footer .btns{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0 54px}
 footer .btn{box-shadow:5px 5px 0 #0b1440}
 footer .m{background:var(--mint)}
 @media(max-width:860px){.hero,.tool,.rule,.ab{grid-template-columns:1fr}.hero{padding-top:34px}.rule{gap:28px}section{padding:60px 0}.out{border-left:0;border-top:4px solid var(--navy)}.tool>*{padding:22px 18px}#res{min-height:0}nav b{flex-basis:100%}nav{font-size:.92rem;gap:4px 18px}.hero>div:first-child{z-index:1}.say{min-height:180px}h1{font-size:clamp(1.9rem,10vw,4rem)}}
-@media(max-width:480px){.two{grid-template-columns:1fr;gap:0}}
+@media(max-width:480px){#fields{grid-template-columns:1fr}.tabs{margin-left:12px;gap:4px}.tabs button{padding:10px 13px;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -127,18 +131,16 @@ footer .m{background:var(--mint)}
 
 <section id="tool"><div class="w">
 <h2>Build a prompt you can use today</h2>
-<p class="lead">Better instructions give you better drafts. Answer a few small questions, copy the prompt, and paste it into ChatGPT, Claude, Gemini or Copilot.</p>
+<p class="lead">Better instructions give you better drafts. Pick a task, answer a few small questions, and copy your prompt.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Kind of task"></div>
 <div class="tool">
 <form id="f" onsubmit="return false">
 <fieldset class="tasks" id="tasks"><legend>What do you need?</legend></fieldset>
-<label for="topic" id="lt"></label><input id="topic" autocomplete="off" maxlength="200">
-<label for="who" id="lw"></label><input id="who" autocomplete="off" maxlength="120">
-<div class="two"><div><label for="tone">Tone</label><select id="tone"><option>warm but firm</option><option>friendly and simple</option><option>formal and polite</option><option>clear and direct</option></select></div>
-<div><label for="len">Length</label><select id="len"><option value="under 120 words">Short</option><option value="under 250 words">Medium</option><option value="as long as it needs to be, with headings">Detailed</option></select></div></div>
+<div id="fields"></div>
 <p class="note" style="margin-top:4px">What you type stays on this page. Nothing is saved or sent.</p>
 </form>
 <div class="out"><h3>Your prompt</h3><p id="res"></p><button class="btn" id="copy" type="button">Copy prompt</button>
-<p class="note" role="status" id="st">Before you paste your own text into any AI tool, take out names and private details.</p></div>
+<p class="note" id="use"></p><p class="note tip" role="status" id="st"></p></div>
 </div></div></section>
 
 <section id="rules"><div class="w rule">
@@ -180,24 +182,57 @@ function hat(i){$('ht').textContent=HATS[i][1];$('hp').textContent=HATS[i][2];
 [...$('hats').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
 document.querySelectorAll('.hat').forEach(g=>g.classList.toggle('on',+g.dataset.h===i))}
 hat(0);
-/* EDIT THE PROMPT BUILDER HERE */
-const T=[
-{n:"Write an email",a:"What is the email about?",x:"a form that is still missing",b:"Who will read it?",y:"a busy colleague",
- p:v=>`Write an email about ${v.t}. The reader is ${v.w}. Make the tone ${v.o}. Keep it ${v.l}.\n\nStart with the main point and end with one clear next step. If anything important is missing, ask me before you write.\n\nMy rough notes:\n[paste your notes here]`},
-{n:"Summarise a document",a:"What is the document about?",x:"a new leave policy",b:"Who is the summary for?",y:"staff who have two minutes to read it",
- p:v=>`Summarise the document below about ${v.t}. The summary is for ${v.w}. Make the tone ${v.o}. Keep it ${v.l}.\n\nGive the key points first, then list any deadlines and actions. Use only what is in the document. If something is unclear, say so.\n\nThe document:\n[paste the text here]`},
-{n:"Tidy up my notes",a:"What are the notes about?",x:"a planning meeting for an open day",b:"Who will use them?",y:"the event team",
- p:v=>`Turn my notes about ${v.t} into a table with three columns: Task, Owner, Deadline. It is for ${v.w}.\n\nWrite "to confirm" where the notes don't say. Don't guess names or dates. Below the table, add a short summary. Make the tone ${v.o} and keep the summary ${v.l}.\n\nMy notes:\n[paste your notes here]`},
-{n:"Teach me something",a:"What do you want to learn?",x:"pivot tables in Excel",b:"What is your level?",y:"a complete beginner",
- p:v=>`Teach me about ${v.t}. My level: ${v.w}. Make the tone ${v.o}. Keep the explanation ${v.l}.\n\nUse one example from everyday office work. Then ask me three quiz questions, one at a time, and wait for my answer before you go on.`}];
-let cur=0;
-T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t.n;b.onclick=()=>task(i);$('tasks').append(b)});
-function task(i){cur=i;const t=T[i];$('lt').textContent=t.a;$('lw').textContent=t.b;$('topic').placeholder='Example: '+t.x;$('who').placeholder='Example: '+t.y;$('topic').value=$('who').value='';
-[...$('tasks').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));draw()}
-function draw(){const t=T[cur],c=(s,d)=>s.trim().replace(/[.\s]+$/,'')||d;$('res').textContent=t.p({t:c($('topic').value,t.x),w:c($('who').value,t.y),o:$('tone').value,l:$('len').value})}
-$('f').addEventListener('input',draw);task(0);
+/* EDIT THE PROMPT BUILDER HERE
+   Each task: n = button, f = questions, p = the prompt, use = where to paste it, note = reminder.
+   A question is ["Question?","example answer"], ["Question?",{notes:"your notes"}] for a big text box, or ["Question?",["choice 1","choice 2"]] */
+const CHAT='ChatGPT, Claude, Gemini or Copilot';
+const TONE=["Tone",["warm but firm","friendly and simple","formal and polite","clear and direct"]];
+const PRIV='Before you paste your own text into any AI tool, take out names and private details.';
+const PIC='Use only photos you took or have permission to use, and ask first if someone else is in them.';
+const GROUPS=[
+{g:"Write",t:[
+{n:"Email",f:[["What is the email about?","a form that is still missing"],["Who will read it?","a busy colleague"],TONE,["Length",["under 120 words","under 250 words"]],["Your rough notes (optional)",{notes:"your notes"}]],
+ p:v=>`Write an email about ${v[0]}. The reader is ${v[1]}. Make the tone ${v[2]}. Keep it ${v[3]}.\n\nStart with the main point and end with one clear next step. If anything important is missing, ask me before you write.\n\nMy rough notes:\n${v[4]}`},
+{n:"Document summary",f:[["What is the document about?","a new leave policy"],["Who is the summary for?","staff who have two minutes to read it"],["Format",["5 bullet points","one short paragraph","a table of key points"]],["The text to summarise (optional)",{notes:"the text of your document"}]],
+ p:v=>`Summarise the document below about ${v[0]}. The summary is for ${v[1]}. Give it to me as ${v[2]}.\n\nAfter the summary, list any deadlines and actions. Use only what is in the document. If something is unclear, say so.\n\nThe document:\n${v[3]}`},
+{n:"Social media post",f:[["What happened, or what do you want to say?","I tried a new way to plan my week"],["What should people take away from it?","small changes are easier to keep"],["Platform",["LinkedIn","Facebook","Instagram"]],["Style",["a personal story","a useful tip","a question that starts a conversation"]]],
+ p:v=>`Help me write a ${v[2]} post. Here is my idea: ${v[0]}. What I want people to take away: ${v[1]}. Write it as ${v[3]}.\n\nFirst, ask me two questions to get real details from me. Then write the post in plain, natural words. Make the first line interesting, keep paragraphs short, and don't invent facts or feelings.`},
+{n:"Video script",f:[["What is the video about?","three ways to save time on email"],["Who is it for?","busy office staff"],["Length",["15 seconds","30 seconds","60 seconds"]],TONE],
+ p:v=>`Write a script for a video about ${v[0]}. It should last ${v[2]}. It is for ${v[1]}. Make the tone ${v[3]}.\n\nUse a table with four columns: Time, What I say, What people see, Text on screen. Hook people in the first three seconds and end with one simple thing to do. Keep the words short enough to say comfortably in ${v[2]}.`}]},
+{g:"Create",t:[
+{n:"Picture",f:[["What should the picture show?","a tidy desk with a laptop and a cup of coffee"],["Where will you use it?","a presentation cover"],["Style",["realistic photo","flat illustration","watercolour","3D cartoon"]],["Mood",["bright and cheerful","calm and simple","bold and energetic","warm and cosy"]],["Shape",["wide (16:9)","square (1:1)","tall (9:16)"]]],
+ p:v=>`Create a picture of ${v[0]}. I will use it for ${v[1]}.\n\nStyle: ${v[2]}. Mood: ${v[3]}. Shape: ${v[4]}.\n\nKeep one clear main subject, with a simple background and some empty space where I can add a title later. Don't add any text, logos or watermarks.`,
+ use:'an AI tool that makes pictures, such as ChatGPT, Gemini or Copilot',note:"Look closely before you use it. Hands, faces and small details are where AI pictures often go wrong."},
+{n:"Picture to video",f:[["What is in your picture?","a friendly robot at a desk"],["What should move?","the robot waves slowly and blinks once"],["Camera",["stays still","moves in gently","moves slowly from left to right","pulls back slowly"]],["Feel",["calm and natural","cheerful and lively","dramatic, like a film"]]],
+ p:v=>`Animate this picture of ${v[0]}.\n\nMovement: ${v[1]}. Camera: ${v[2]}. Feel: ${v[3]}.\n\nKeep the faces, colours, clothes and background exactly as they are in the picture. Use smooth, realistic movement in one continuous shot. Don't add new people, objects or text.`,
+ use:'a video tool that accepts a starting picture, such as Google Flow. Upload your picture first',note:PIC},
+{n:"Video edit plan",f:[["What did you film?","a short tour of my home office"],["What should people feel or do after watching?","try one idea at their own desk"],["Where will you post it?",["Instagram or Facebook Reels","YouTube","LinkedIn","a presentation"]],["Final length",["15 seconds","30 seconds","60 seconds","3 minutes"]]],
+ p:v=>`Act as a video editor and plan my edit. I filmed ${v[0]}. After watching, I want people to ${v[1]}. It is for ${v[2]} and should be ${v[3]} long.\n\nGive me:\n1. A hook for the first three seconds\n2. A table: Time, Which clip to use, Text on screen, Sound or music\n3. What to cut\n4. A short caption\n\nI am a beginner, so keep the steps simple. Ask me which clips I have before you start.`,
+ use:CHAT+'. It gives you the plan, and you make the edit in an app such as Clipchamp or iMovie',note:PIC},
+{n:"Presentation",f:[["What is the presentation about?","how we can shorten our meetings"],["Who is the audience?","the leadership team"],["Number of slides",["5","8","12"]],["Goal",["get a decision","explain something new","share progress"]]],
+ p:v=>`Outline a presentation about ${v[0]}. The audience is ${v[1]}. I need ${v[2]} slides, and my goal is to ${v[3]}.\n\nFor each slide, give me a title that says the main point, up to three short bullets, an idea for a visual, and one sentence I can say. Mark any fact or number that I need to check or add myself.`}]},
+{g:"Plan and learn",t:[
+{n:"Tidy up my notes",f:[["What are the notes about?","a planning meeting for an open day"],["Who will use them?","the event team"],["Turn them into",["a task table","meeting minutes","a checklist"]],["Your notes (optional)",{notes:"your notes"}]],
+ p:v=>`Turn my notes about ${v[0]} into ${v[2]}. It is for ${v[1]}.\n\nShow who is responsible and the deadline for each action. Write "to confirm" where the notes don't say. Don't guess names or dates. End with a list of open questions.\n\nMy notes:\n${v[3]}`},
+{n:"Get ready for a meeting",f:[["What is the meeting or interview about?","asking for a new software tool"],["Who will be there?","my manager and the finance team"],["What result do you want?","approval for a one-month trial"]],
+ p:v=>`Help me get ready for a meeting about ${v[0]}. The people there: ${v[1]}. The result I want: ${v[2]}.\n\nGive me three main points to make, five questions they may ask with short answers, and one good question for me to ask. Then play the other person and practise with me, one question at a time.`},
+{n:"Compare options",f:[["What are you choosing between?","two note-taking apps"],["What matters most to you?","price, ease of use and privacy"],["How should it help?",["compare them side by side","challenge my first choice","help me ask better questions"]]],
+ p:v=>`I am choosing between ${v[0]}. What matters most to me: ${v[1]}. I want you to ${v[2]}.\n\nAsk me up to three questions first. Then make a table that compares the options on what matters to me, with the main risk of each. Tell me what you are unsure about and what I should check. Don't decide for me.`},
+{n:"Teach me something",f:[["What do you want to learn?","pivot tables in Excel"],["What is your level?","a complete beginner"],["How do you like to learn?",["one simple example","step by step","by trying it myself"]]],
+ p:v=>`Teach me about ${v[0]}. My level: ${v[1]}. The way I like to learn: ${v[2]}.\n\nUse an example from everyday office work. Then ask me three quiz questions, one at a time, and wait for my answer before you go on.`}]}];
+let gi=0,ti=0;
+const mk=(txt,fn,box)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.onclick=fn;box.append(b)};
+const press=(box,i)=>[...box.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+GROUPS.forEach((g,i)=>mk(g.g,()=>group(i),$('tabs')));
+function group(i){gi=i;press($('tabs'),i);$('tasks').querySelectorAll('button').forEach(b=>b.remove());GROUPS[i].t.forEach((t,k)=>mk(t.n,()=>task(k),$('tasks')));task(0)}
+function task(k){ti=k;press($('tasks'),k);const t=GROUPS[gi].t[k],box=$('fields');box.textContent='';
+t.f.forEach(([q,a],n)=>{const d=document.createElement('div'),l=document.createElement('label'),pick=Array.isArray(a),e=document.createElement(pick?'select':a.notes?'textarea':'input');
+l.htmlFor=e.id='q'+n;l.textContent=q;if(pick){a.forEach(o=>e.add(new Option(o[0].toUpperCase()+o.slice(1),o)));d.className='half'}else if(a.notes){e.rows=4;e.placeholder='Type or paste here, or leave it empty and add it later in the AI tool. Take out names and private details first.'}else{e.placeholder='Example: '+a;e.maxLength=200;e.autocomplete='off'}d.append(l,e);box.append(d)});
+$('use').textContent='Paste it into '+(t.use||CHAT)+'.';$('st').textContent=t.note||PRIV;draw()}
+function draw(){const t=GROUPS[gi].t[ti];$('res').textContent=t.p(t.f.map(([q,a],n)=>{const x=$('q'+n).value.trim();return Array.isArray(a)?x:a.notes?x||'[Replace this line with '+a.notes+' after you paste the prompt into the AI tool]':x.replace(/[.\s]+$/,'')||a}))}
+$('f').addEventListener('input',draw);group(0);
 $('copy').onclick=async()=>{const s=$('res').textContent;let ok=true;
 try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
-$('st').textContent=ok?'Prompt copied. Take out names and private details before you add your own text.':'Your browser blocked copying. Select the prompt text and copy it yourself.'};
+$('st').textContent=ok?'Prompt copied. '+(GROUPS[gi].t[ti].note||PRIV):'Your browser blocked copying. Select the prompt text and copy it yourself.'};
 </script>
 </body></html>
