@@ -69,6 +69,7 @@ textarea{display:block;resize:vertical;line-height:1.5}#fields{display:grid;grid
 #res{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--navy);flex:1;margin:10px 0 20px;min-height:230px}
 .out .btn{align-self:flex-start}
 .note{font-size:.95rem;margin-top:18px}
+.xr{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}.xr .btn{margin-top:26px}.xr svg{width:100%;height:auto}#xray{background:#fff}
 .rule{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
 .big{font:900 clamp(2.5rem,6vw,4.2rem)/1.05 Poppins,sans-serif;color:var(--navy)}
 dl{border-top:3px solid var(--navy)}
@@ -87,7 +88,7 @@ footer h2{color:#fff}
 footer .btns{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0 54px}
 footer .btn{box-shadow:5px 5px 0 #0b1440}
 footer .m{background:var(--mint)}
-@media(max-width:860px){.hero,.tool,.rule,.ab{grid-template-columns:1fr}.hero{padding-top:34px}.rule{gap:28px}section{padding:60px 0}.out{border-left:0;border-top:4px solid var(--navy)}.tool>*{padding:22px 18px}#res{min-height:0}nav b{flex-basis:100%}nav{font-size:.92rem;gap:4px 18px}.hero>div:first-child{z-index:1}.say{min-height:180px}h1{font-size:clamp(1.9rem,10vw,4rem)}}
+@media(max-width:860px){.hero,.tool,.rule,.ab,.xr{grid-template-columns:1fr}.hero{padding-top:34px}.rule{gap:28px}section{padding:60px 0}.out{border-left:0;border-top:4px solid var(--navy)}.tool>*{padding:22px 18px}#res{min-height:0}nav b{flex-basis:100%}nav{font-size:.92rem;gap:4px 18px}.hero>div:first-child{z-index:1}.say{min-height:180px}h1{font-size:clamp(1.9rem,10vw,4rem)}}
 @media(max-width:480px){#fields{grid-template-columns:1fr}.tabs{margin-left:12px;gap:4px}.tabs button{padding:10px 13px;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -95,7 +96,7 @@ footer .m{background:var(--mint)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="top"><div class="w">
-<nav aria-label="Main"><b>Mira San Juan</b><a href="#tool">Prompt builder</a><a href="#rules">My rules</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><b>Mira San Juan</b><a href="#tool">Prompt builder</a><a href="#xray">Unit X-ray</a><a href="#rules">My rules</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <header class="hero" id="main">
 <div>
 <h1><span class="fx white"><span class="o">Practical</span><span class="i" aria-hidden="true">Practical</span><span class="g" aria-hidden="true">Practical</span></span> <span class="fx blue"><span class="o">AI &amp;</span><span class="i" aria-hidden="true">AI &amp;</span><span class="g" aria-hidden="true">AI &amp;</span></span> <span class="fx yellow"><span class="o">Systems</span><span class="i" aria-hidden="true">Systems</span><span class="g" aria-hidden="true">Systems</span></span></h1>
@@ -142,6 +143,9 @@ footer .m{background:var(--mint)}
 <div class="out"><h3>Your prompt</h3><p id="res"></p><button class="btn" id="copy" type="button">Copy prompt</button>
 <p class="note" id="use"></p><p class="note tip" role="status" id="st"></p></div>
 </div></div></section>
+
+<section id="xray"><div class="w xr"><div><h2>Is your unit plan really connected?</h2><p class="lead">For teachers and curriculum teams. Link your goals, checks, activities and resources, then run the X-ray to see what's missing. The example has six problems. Can you find them first?</p><a class="btn" href="unit-xray.html">Open the Unit X-ray</a></div>
+<svg viewBox="0 0 420 250" role="img" aria-label="An X-ray of a unit plan with one part left unconnected"><rect x="4" y="4" width="412" height="242" rx="24" fill="#0d1745" stroke="#13205e" stroke-width="6"/><g fill="none" stroke="#5ef0ff" stroke-width="6" stroke-linecap="round"><path d="M110 70C135 70 135 95 160 95M260 95C285 95 285 70 310 70M260 95C285 95 285 180 310 180"/></g><g fill="#12305f" stroke="#5ef0ff" stroke-width="4"><rect x="30" y="45" width="80" height="50" rx="10"/><rect x="160" y="70" width="100" height="50" rx="10"/><rect x="310" y="45" width="80" height="50" rx="10"/><rect x="310" y="155" width="80" height="50" rx="10"/></g><rect x="30" y="155" width="80" height="50" rx="10" fill="#4a2c4c" stroke="#ff8a6e" stroke-width="5"/><text x="70" y="191" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="32" fill="#ff8a6e">?</text></svg></div></section>
 
 <section id="rules"><div class="w rule">
 <div><h2 class="big">AI drafts.<br>I decide.</h2><p class="lead">That's my one rule. I'm a practitioner, not an AI expert, and these four checks keep me out of trouble.</p></div>
