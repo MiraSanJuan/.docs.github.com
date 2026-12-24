@@ -70,9 +70,9 @@ footer{background:var(--mist);padding:92px 0 44px}
 .btn.o{background:none;color:var(--navy)}.btn.o:hover{background:#fff}
 /* tool window */
 html.lock{overflow:hidden}
-#win{width:min(1240px,calc(100vw - 64px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -20px rgba(8,14,48,.6)}
+#win{width:min(1240px,calc(100vw - 64px));height:calc(100vh - 32px);height:calc(100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -20px rgba(8,14,48,.6)}
 #win[open]{display:flex;flex-direction:column}#win::backdrop{background:rgba(13,20,62,.62);backdrop-filter:blur(5px)}
-.bar{display:flex;align-items:center;gap:12px;padding:13px 16px 13px 26px;border-bottom:1px solid var(--line)}.bar h2{font-size:1.3rem;margin-right:auto}
+.bar{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 26px;border-bottom:1px solid var(--line)}.bar h2{font-size:1.3rem;margin-right:auto}
 .bar .btn{padding:9px 18px;min-height:44px;font-size:1rem}
 #frame{flex:1;min-height:0;display:flex}#frame iframe{flex:1;width:100%;border:0}
 @media(max-width:860px){section{padding:72px 0}.hero,.xr,.tool,.rule,.ab{grid-template-columns:1fr}.hero{gap:36px;padding-top:18px;padding-bottom:64px}.xr,.ab{gap:40px}.rule{gap:28px}.tool>*{padding:22px 18px}nav b{flex-basis:100%}nav{gap:0 18px;font-size:.93rem}.who a{grid-template-columns:1fr;gap:8px;padding:24px 0}.me{max-width:320px}.w{padding:0 22px}.tabs{gap:20px}.tabs button{font-size:1rem}}
@@ -152,10 +152,10 @@ $('un').onclick=()=>{goal=goal?0:1;$('un').textContent=goal?'Tangle it again':'U
 /* TOOL WINDOW: add a page here to open it over the home page. On phones it opens as a normal page. */
 {const PAGES={'unit-xray.html':'Unit X-ray','untangle.html':'Untangle one task in 10 minutes'},D=$('win');let url='',from=null;
 document.addEventListener('click',e=>{const a=e.target.closest('a'),h=a&&a.getAttribute('href');if(!a||a.id==='tab'||!PAGES[h]||!D.showModal||e.ctrlKey||e.metaKey||e.shiftKey||innerWidth<=860)return;e.preventDefault();from=a;
-if(url!==h){url=h;const f=document.createElement('iframe');f.title=PAGES[h];f.allow='clipboard-write';f.src=h;$('frame').replaceChildren(f)}
+if(url!==h){url=h;const f=document.createElement('iframe');f.title=PAGES[h];f.allow='clipboard-write; autoplay';f.src=h;$('frame').replaceChildren(f)}
 $('wt').textContent=PAGES[h];$('tab').href=h;D.showModal();document.documentElement.classList.add('lock');history.pushState({tool:1},'')});
 const shut=()=>{if(D.open)D.close()};
-D.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(from)from.focus({preventScroll:true});if(history.state&&history.state.tool)history.back()});
+D.addEventListener('close',()=>{const f=$('frame').firstChild;if(f)f.contentWindow.postMessage('tool-closed','*');document.documentElement.classList.remove('lock');if(from)from.focus({preventScroll:true});if(history.state&&history.state.tool)history.back()});
 D.addEventListener('click',e=>{if(e.target===D)shut()});$('shut').onclick=shut;$('tab').addEventListener('click',()=>setTimeout(shut,0));
 addEventListener('popstate',shut)}
 /* EDIT THE PROMPT BUILDER HERE

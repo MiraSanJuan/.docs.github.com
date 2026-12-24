@@ -70,9 +70,9 @@ footer{background:var(--mist);padding:92px 0 44px}
 .btn.o{background:none;color:var(--navy)}.btn.o:hover{background:#fff}
 /* tool window */
 html.lock{overflow:hidden}
-#win{width:min(1240px,calc(100vw - 64px));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -20px rgba(8,14,48,.6)}
+#win{width:min(1240px,calc(100vw - 64px));height:calc(100vh - 32px);height:calc(100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -20px rgba(8,14,48,.6)}
 #win[open]{display:flex;flex-direction:column}#win::backdrop{background:rgba(13,20,62,.62);backdrop-filter:blur(5px)}
-.bar{display:flex;align-items:center;gap:12px;padding:13px 16px 13px 26px;border-bottom:1px solid var(--line)}.bar h2{font-size:1.3rem;margin-right:auto}
+.bar{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 26px;border-bottom:1px solid var(--line)}.bar h2{font-size:1.3rem;margin-right:auto}
 .bar .btn{padding:9px 18px;min-height:44px;font-size:1rem}
 #frame{flex:1;min-height:0;display:flex}#frame iframe{flex:1;width:100%;border:0}
 @media(max-width:860px){section{padding:72px 0}.hero,.xr,.tool,.rule,.ab{grid-template-columns:1fr}.hero{gap:36px;padding-top:18px;padding-bottom:64px}.xr,.ab{gap:40px}.rule{gap:28px}.tool>*{padding:22px 18px}nav b{flex-basis:100%}nav{gap:0 18px;font-size:.93rem}.who a{grid-template-columns:1fr;gap:8px;padding:24px 0}.me{max-width:320px}.w{padding:0 22px}.tabs{gap:20px}.tabs button{font-size:1rem}}
@@ -151,7 +151,23 @@ main{padding:26px 0 96px}
 .f{border-bottom:1px solid var(--line)}.grp h3{font-size:1.35rem;border-bottom:3px solid var(--yel)}#meta h2{font-size:1.6rem}
 .home{background:var(--mist);color:var(--ink)}
 @media(max-width:860px){.head{grid-template-columns:1fr}.head #bot{display:none}.head h1{font-size:2.9rem}nav b{flex-basis:auto}#say b{font-size:1.2rem}}
-@media print{nav,.head{display:none!important}}
+main{max-width:1240px;margin:auto;padding:18px 28px 0}.bar2{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:11px 0;margin-top:18px;display:flex;gap:18px;align-items:center}.priv{margin:0;flex:1;font-size:.88rem;line-height:1.4;max-width:none}#nav2{display:flex;gap:10px}#nav2 .btn{padding:10px 20px;min-height:46px}
+#rep .gs{display:block}
+@media(min-width:861px) and (min-height:540px){
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}body>.w{width:100%;max-width:1240px;flex:none}nav{padding:10px 0}.home,.head #bot{display:none}
+.head{grid-template-columns:auto 1fr;padding:4px 0 6px}.head>div{display:contents}.head h1{font-size:2.2rem}.head p{display:none}#say{text-wrap:pretty}.head p.any{display:block;margin:0;font-weight:400;font-size:1rem;color:var(--ink);align-self:center}html.framed .head{display:none}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-top:12px}
+.steps button,.mini{padding:7px 14px;min-height:40px;font-size:.95rem}
+#help{display:flex;gap:18px;align-items:center;margin:10px 0}#help #say{flex:1;margin:0!important;min-height:0;font-size:1rem;max-width:none}#gd{margin:0;flex-wrap:nowrap}#help.guide{position:static;padding:10px 16px;margin:10px 0}#say b{font-size:1.25rem!important}#say span{font-size:.93rem;margin-top:1px}
+#sc{flex:1;min-height:0;overflow-y:auto;padding:4px 6px 18px 4px;margin:0 -4px}
+#meta h2{font-size:1.2rem;margin-bottom:8px}#meta.edit input{margin-bottom:12px;min-height:42px;padding:8px 11px}#meta label{margin:0;font-size:.93rem;white-space:nowrap}#meta.edit{max-width:none;margin-bottom:12px}#meta.edit>div{display:flex;align-items:center;gap:10px}#meta.edit input{margin:0!important}
+.board{padding:14px 18px 18px;gap:46px;box-shadow:none}.col{gap:9px}.col h2{font-size:1.06rem;min-height:0}.card{font-size:.93rem;line-height:1.35;padding:8px 11px}.card b{font-size:.82rem!important}.card small{margin-top:3px;font-size:.8rem}.card textarea{min-height:50px;height:50px;padding:4px 8px;font-size:.9rem;line-height:1.35;margin-top:2px}.card:has(textarea){padding:5px 9px 7px}.card .x{padding:4px}.col>.mini{min-height:34px;padding:4px 10px}
+#rep{margin:0}#rep h2{font-size:1.8rem}#rep>p{margin-top:2px}#rep .gs{columns:2;column-gap:52px}.grp{break-inside:avoid;margin:0;padding-top:16px}.grp h3{font-size:1.15rem;padding-bottom:4px}.f{padding:9px 0;font-size:.97rem;line-height:1.4}.f strong{font-size:1.02rem}#rep .go{margin-top:20px}
+.bar2{margin-top:0}
+}
+@media(min-width:861px) and (min-height:540px) and (max-height:660px){.board{padding:9px 16px 11px}.col{gap:6px}.card{padding:5px 10px;font-size:.88rem;line-height:1.3}#help{margin:6px 0}#meta:not(.edit){display:none}.f{padding:6px 0}#rep .go{margin-top:12px}}
+@media(max-width:860px){.bar2{flex-wrap:wrap}.priv{flex-basis:100%;order:2}#nav2{width:100%;justify-content:space-between}main{padding:18px 22px 0}}
+@media print{nav,.head,.bar2{display:none!important}body,main,#sc{height:auto!important;overflow:visible!important;display:block!important}#board,#rep{display:block!important}#board{display:grid!important}}
 html.framed nav,html.framed .home,html.framed .fb{display:none}html.framed .pr{margin-top:22px}
 </style>
 </head>
@@ -162,15 +178,14 @@ html.framed nav,html.framed .home,html.framed .fb{display:none}html.framed .pr{m
 <p>A unit can look complete and still have broken links. Connect the parts, run the X-ray, and see what is left on its own.</p>
 <p class="any">Works with any curriculum. Use it for a unit plan, a unit of inquiry or a scheme of work.</p></div>
 <svg id="bot" viewBox="0 -12 300 370" role="img" aria-label="A small friendly robot"><g stroke="#13205e" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(35,88,232)"><rect x="22" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="18" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g transform="rotate(-58,212,232)"><rect x="208" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="282" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g stroke="none"><rect x="112" y="318" width="26" height="34" rx="8" fill="#13205e"/><rect x="162" y="318" width="26" height="34" rx="8" fill="#13205e"/></g><rect x="84" y="196" width="132" height="130" rx="42" fill="#2f6bff" stroke-width="6"/><circle cx="150" cy="262" r="30" fill="#ffd23f" stroke-width="5"/><text x="150" y="272" text-anchor="middle" font-family="Bricolage" font-weight="900" font-size="28" fill="#13205e" stroke="none">AI</text><rect x="34" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="240" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="52" y="42" width="196" height="160" rx="54" fill="#fff" stroke-width="7"/><g stroke="none"><rect x="76" y="66" width="148" height="106" rx="38" fill="#13205e"/><ellipse cx="121" cy="110" rx="15" ry="19" fill="#5ef0ff"/><ellipse cx="179" cy="110" rx="15" ry="19" fill="#5ef0ff"/><circle cx="126" cy="103" r="5" fill="#fff"/><circle cx="184" cy="103" r="5" fill="#fff"/><circle cx="92" cy="150" r="9" fill="#ff9fb0"/><circle cx="208" cy="150" r="9" fill="#ff9fb0"/></g><path d="M124 140Q150 160 176 140" fill="none" stroke="#5ef0ff" stroke-width="7"/><path d="M150 42V18" stroke-width="7"/><circle cx="150" cy="8" r="13" fill="#ffd23f" stroke-width="5"/></g></svg></header></div>
-<main><div class="w">
-<div class="steps" id="steps"><button type="button">1. Write</button><button type="button">2. Connect</button><button type="button">3. X-ray</button><span class="sp"></span><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
+<main>
+<div class="steps" id="steps"><button type="button">1. Write</button><button type="button">2. Connect</button><button type="button">3. X-ray</button><button type="button">4. Fix</button><span class="sp"></span><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
 <div id="help"><p id="say" role="status"></p><div id="gd"></div></div>
-<div id="meta"></div>
+<div id="sc"><div id="meta"></div>
 <div class="board" id="board"></div>
-<div class="go"><button type="button" class="btn y" id="next"></button></div>
-<section id="rep" style="padding:0" hidden></section>
-<p class="priv">No login and no AI. Your unit is remembered in this browser only and isn't sent anywhere. The X&#8209;ray checks the links you draw. It can't judge how good a lesson is. You decide.</p>
-</div></main>
+<section id="rep" style="padding:0" hidden></section></div>
+<div class="bar2"><p class="priv">No login and no AI. Your unit is remembered in this browser only and isn't sent anywhere. The X&#8209;ray checks the links you draw. It can't judge how good a lesson is. You decide.</p><div id="nav2"><button type="button" class="btn o" id="prev">Back</button><button type="button" class="btn y" id="next"></button></div></div>
+</main>
 <div class="home"><div class="w">Made by Mira San Juan, Practical AI &amp; Systems. <a href="./">See my other tools</a></div></div>
 <script>
 const $=i=>document.getElementById(i);
@@ -194,9 +209,9 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 /* GUIDED QUESTIONS: one for each goal, then one for each activity */
 const asks=()=>[...(ids('C').length+ids('A').length?ids('G'):[]),...(ids('R').length?ids('A'):[])];
 const goes=c=>gq===null?PAIRS[c]:c==='A'?'R':'CA';
-function guide(n){const Q=asks();if(!Q.length){gq=null;sel=null;draw();return}gq=n;sel=Q[n];draw();$('help').scrollIntoView({block:'start',behavior:'auto'})}
+function guide(n){const Q=asks();if(!Q.length){gq=null;sel=null;draw();return}gq=n;sel=Q[n];draw();if(innerWidth<=860)$('help').scrollIntoView({block:'start',behavior:'auto'})}
 function free(){gq=null;sel=null;draw()}
-function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||''),t);e.type='button';e.onclick=f;D.append(e)};D.textContent='';const on=step===1&&gq!==null;$('help').className=on?'guide':'';$('next').hidden=on;
+function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||''),t);e.type='button';e.onclick=f;D.append(e)};D.textContent='';const on=step===1&&gq!==null;$('help').className=on?'guide':'';$('next').hidden=$('prev').hidden=on;if(!step)$('prev').hidden=true;
  if(step!==1||!ids('G').length)return;
  if(!on){b('Guide me step by step',()=>guide(0));return}
  const Q=asks(),last=gq===Q.length-1,S=$('say'),isG=sel[0]==='G',kinds=[ids('A').length&&'teaches it',ids('C').length&&'assesses it'].filter(Boolean).join(', and what ');
@@ -204,7 +219,7 @@ function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||'')
  b(last?'Run the X-ray':'Next question',()=>{if(last){go(2);$('steps').scrollIntoView({block:'start'})}else guide(gq+1)},' p');if(gq)b('Back',()=>guide(gq-1));if(!gq)b('Connect without the guide',free)}
 function draw(){
  [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
- const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.classList.toggle('ask',step===1&&gq!==null);
+ const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.style.display=step===3?'none':'';B.classList.toggle('ask',step===1&&gq!==null);
  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','w1');s.setAttribute('aria-hidden','true');B.append(s);
  for(const c of"GCAR"){const col=el('div','col');col.dataset.c=c;col.append(el('h2','',COLS[c][0]));
   if(step===0){U[c].forEach((t,i)=>{const d=el('div','card'),l=el('label'),a=el('textarea');l.style.margin=0;l.append(el('b','',COLS[c][1]+' '+(i+1)));a.value=t;a.maxLength=160;a.placeholder=COLS[c][2];a.oninput=()=>{U[c][i]=a.value;own();save()};l.append(a);d.append(l);
@@ -213,9 +228,9 @@ function draw(){
   else ids(c).forEach(id=>{const k=el(step===1?'button':'div','card');k.id=id;k.append(el('b','',name(id)),document.createTextNode(txt(id)));
    const n=[...PAIRS[c]].flatMap(o=>linked(id,o));k.append(el('small','',n.length?'Linked to '+n.map(name).join(', '):'Not linked yet'));
    if(step===1){k.type='button';k.setAttribute('aria-pressed',sel===id);k.onclick=()=>tap(id);if(sel===id)k.classList.add('sel');else if(sel){const ok=goes(sel[0]).includes(c),on=ok&&U.L.includes(key(sel,id));k.classList.add(on?'on':ok?'can':'dim');if(on)k.querySelector('small').textContent='\u2713 Connected to '+name(sel);if(gq!==null){k.disabled=!ok;if(ok)k.setAttribute('aria-pressed',on)}}if(gq!==null&&sel===id)k.disabled=true}
-   else if(found.some(f=>f.ids[0]===id))k.classList.add('bad');col.append(k)});
+   else if(step>=2&&found.some(f=>f.ids[0]===id))k.classList.add('bad');col.append(k)});
   B.append(col)}
- $('next').textContent=['Next: connect the parts','Run the X-ray','Fix the links'][step];$('rep').hidden=step!==2;meta();talk();helper();wires()}
+ $('next').textContent=['Next: connect','Run the X-ray','See what to fix','Fix the links'][step];$('prev').hidden=!step;$('rep').hidden=step!==3;meta();talk();helper();wires()}
 function meta(){const M=$('meta');M.textContent='';M.className=step?'':'edit';
  if(step){const t=[U.T,U.Y].map(x=>(x||'').trim()).filter(Boolean).join(', ');if(t)M.append(el('h2','',t));return}
  [['T','Unit title (optional)','Example: Water in our community',80],['Y','Grade or year (optional)','Example: Grade 4 or Year 5',30]].forEach(([k,l,p,m])=>{const d=el('div'),b=el('label','',l),i=el('input');b.htmlFor=i.id='m'+k;i.value=U[k]||'';i.placeholder=p;i.maxLength=m;i.autocomplete='off';i.oninput=()=>{U[k]=i.value;own();save()};d.append(b,i);M.append(d)})}
@@ -226,7 +241,7 @@ function talk(){const S=$('say');
  else if(step===1){if(!ids('G').length)S.textContent='Go back to step 1 and write at least one goal first.';
   else if(!sel)S.textContent=isEx?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X-ray?':'To connect two cards, click one, then click the other. A line will join them.';
   else S.textContent=name(sel)+' is selected. Now choose the '+{G:'assessments and activities',C:'goals',A:'goals and resources',R:'activities'}[sel[0]]+' that belong with it. Choose a linked card again to unlink it.'}
- else S.textContent=found.length?'The orange cards need a closer look.':'No broken links found.'}
+ else if(step===2)S.textContent=found.length?`The orange cards need a closer look. ${found.length} ${found.length===1?'thing':'things'} to check.`:'No broken links found.';else S.textContent=''}
 function tap(id){if(gq!==null){if(!goes(sel[0]).includes(id[0]))return;const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else if(!sel)sel=id;else if(sel===id)sel=null;else if(PAIRS[sel[0]].includes(id[0])){const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else sel=id;draw();const f=$(id);if(f)f.focus({preventScroll:true})}
 function wires(){const s=$('board').querySelector('.w1');if(!s||step===0||!s.getClientRects().length)return;s.textContent='';const o=s.getBoundingClientRect();
  U.L.forEach(l=>{let[a,b]=l.split('-').map(i=>$(i));if(!a||!b)return;let p=a.getBoundingClientRect(),q=b.getBoundingClientRect();if(p.left>q.left)[p,q]=[q,p];
@@ -250,19 +265,20 @@ function xray(){const F=[],add=(g,i,t,q)=>F.push({g,ids:[].concat(i),t,q});
  ids('R').forEach(r=>{const a=linked(r,'A');if(!a.length)add(1,r,`${name(r)} isn't used`,'Which activity needs it? If none does, you can save the time or money.');
   else if(a.length>2&&a.length>ids('A').length/2)add(1,r,`Most of the unit depends on ${name(r)}`,'What will you do if it is missing or broken that day?')});
  return F.sort((a,b)=>a.g-b.g)}
-function report(){const R=$('rep');R.textContent='';const G=ids('G'),ok=G.filter(g=>linked(g,'C').length&&linked(g,'A').some(a=>linked(a,'R').length));
+function report(){const R=$('rep'),gs=el('div','gs');R.textContent='';const G=ids('G'),ok=G.filter(g=>linked(g,'C').length&&linked(g,'A').some(a=>linked(a,'R').length));
  R.append(el('h2','',found.length?found.length+(found.length===1?' thing':' things')+' to look at':'Every part is connected'));
- R.append(el('p','',`${ok.length} of ${G.length} ${G.length===1?'goal has':'goals have'} a complete chain: an activity, a resource and an assessment.`+(found.length?' Choose a finding to see it on the board.':' Now ask a colleague if the links make sense to them too.')));
+ R.append(el('p','',`${ok.length} of ${G.length} ${G.length===1?'goal has':'goals have'} a complete chain: an activity, a resource and an assessment.`+(found.length?' Choose one to see it on the map.':' Now ask a colleague if the links make sense to them too.')));
  ["Missing connections","Resources","Level of thinking"].forEach((t,i)=>{const fs=found.filter(f=>f.g===i);if(!fs.length)return;const d=el('div','grp');d.append(el('h3','',t));
-  fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{document.querySelectorAll('.look').forEach(e=>e.classList.remove('look'));f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});R.append(d)});
+  fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{step=2;draw();f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});gs.append(d)});R.append(gs);
  const g=el('div','go');if(found.length){const c=el('button','btn','Copy a prompt to fix these');c.type='button';c.onclick=()=>copy(c);g.append(c)}
  const p=el('button','mini','Print or save as PDF');p.type='button';p.onclick=()=>print();g.append(p);R.append(g);const st=el('p','note');st.id='st';st.setAttribute('role','status');R.append(st)}
 function prompt_(){const sec=c=>COLS[c][0]+':\n'+(ids(c).map(i=>`- ${name(i)}: ${txt(i)}`).join('\n')||'- none');
  return `You are helping me improve a unit plan. Here is my unit${[U.T,U.Y].filter(x=>(x||'').trim()).length?': '+[U.T,U.Y].filter(x=>(x||'').trim()).join(', '):''}.\n\n${[..."GCAR"].map(sec).join('\n\n')}\n\nLinks I made:\n${U.L.map(l=>l.split('-')).filter(p=>p.every(txt)).map(p=>'- '+p.map(name).join(' and ')).join('\n')||'- none'}\n\nGaps I found:\n${found.map(f=>'- '+f.t).join('\n')}\n\nFor each gap, give me two simple ways to fix it and say which parts of the unit would change. Suggest removing something when that is the better answer. Ask me about ${(U.Y||'').trim()?'':'the grade, '}the time and the materials I have before you start. Don't rewrite my unit. I will decide what to change.`}
 async function copy(){const s=prompt_();let ok=true;try{await navigator.clipboard.writeText(s)}catch(e){const a=el('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('st').textContent=ok?'Prompt copied. Paste it into ChatGPT, Claude, Gemini or Copilot.':'Your browser blocked copying. Try again in another browser.'}
-function go(n){sel=null;if(n===2&&!ids('G').length)n=1;const was=step;step=n;gq=null;found=n===2?xray():[];draw();if(n===1&&was===0&&!isEx)guide(0);if(n===2){report();const s=el('div','scan');$('board').append(s);setTimeout(()=>s.remove(),1500)}}
+function go(n){sel=null;if(n===2&&!ids('G').length)n=1;const was=step;step=n;gq=null;found=n>=2?xray():[];draw();$('sc').scrollTop=0;if(n===1&&was===0&&!isEx)guide(0);if(n>=2)report();if(n===2&&was!==3){const s=el('div','scan');$('board').append(s);setTimeout(()=>s.remove(),1500)}}
 [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>b.onclick=()=>go(i));
-$('next').onclick=()=>{go([1,2,1][step]);$('steps').scrollIntoView({block:'start'})};
+$('next').onclick=()=>{go([1,2,3,1][step]);$('steps').scrollIntoView({block:'nearest'})};
+$('prev').onclick=()=>go(step-1);
 $('own').onclick=()=>{if(!isEx&&U.G.some(t=>t.trim())&&$('own').dataset.sure!=='1'){$('own').dataset.sure='1';$('own').textContent='Clear my unit? Click again';setTimeout(()=>{$('own').dataset.sure='';$('own').textContent='Start my own unit'},4000);return}$('own').dataset.sure='';$('own').textContent='Start my own unit';U=blank();isEx=false;save();go(0);$('mT').focus()};
 $('ex').onclick=()=>{U=clone(EX);isEx=true;go(1)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&gq===null){sel=null;draw()}});addEventListener('resize',wires);document.fonts.ready.then(wires);
