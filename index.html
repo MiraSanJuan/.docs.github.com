@@ -89,7 +89,7 @@ html.lock{overflow:hidden}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="w"><nav aria-label="Main"><b>Mira San Juan</b><a href="#xray">Unit X-ray</a><a href="#tool">Prompt builder</a><a href="#rules">How I use AI</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="w"><nav aria-label="Main"><b>Mira San Juan</b><a href="#xray">Unit X-ray</a><a href="#tool">Prompt builder</a><a href="job-post.html">Job post builder</a><a href="#rules">How I use AI</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <header class="hero" id="main"><div>
 <h1>Work feels lighter when things connect.</h1>
 <p class="lead">I'm Mira San Juan. After 20+ years in education, I help people untangle everyday work with better systems and practical AI. You don't need to be technical.</p>
@@ -102,6 +102,7 @@ html.lock{overflow:hidden}
 <a href="untangle.html"><span>For everyone</span><strong class="d">Why does this simple task take so long?</strong><em>Untangle it in 10 minutes</em></a>
 <a href="#xray"><span>For teachers</span><strong class="d">Does my unit really connect?</strong><em>Run the X-ray</em></a>
 <a href="#rules"><span>For school leaders</span><strong class="d">How do we use AI and keep people's information safe?</strong><em>See my four checks</em></a>
+<a href="job-post.html"><span>For anyone hiring</span><strong class="d">How do I write a job post without starting from zero?</strong><em>Build a job post</em></a>
 <a href="#tool"><span>For any profession</span><strong class="d">How do I get a first draft I can use?</strong><em>Build a prompt</em></a>
 </div></div>
 <div style="height:104px"></div>
@@ -157,7 +158,7 @@ dots.forEach((c,i)=>{const p=at((Y[i]-20)/460);c.setAttribute('cx',p[0]);c.setAt
 function run(){const st=performance.now(),from=t;cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=goal;show();return}const f=n=>{const k=Math.min(1,(n-st)/1500);t=from+(goal-from)*k;show();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 $('un').onclick=()=>{goal=goal?0:1;$('un').textContent=goal?'Tangle it again':'Untangle it';$('mine').hidden=!goal;run()};show()}
 /* TOOL WINDOW: add a page here to open it over the home page. On phones it opens as a normal page. */
-{const PAGES={'unit-xray.html':'Unit X-ray','untangle.html':'Untangle one task in 10 minutes'},D=$('win');let url='',from=null;
+{const PAGES={'unit-xray.html':'Unit X-ray','untangle.html':'Untangle one task in 10 minutes','job-post.html':'Job Post Builder'},D=$('win');let url='',from=null;
 document.addEventListener('click',e=>{const a=e.target.closest('a'),h=a&&a.getAttribute('href');if(!a||a.id==='tab'||!PAGES[h]||!D.showModal||e.ctrlKey||e.metaKey||e.shiftKey||innerWidth<=860)return;e.preventDefault();from=a;
 if(url!==h){url=h;const f=document.createElement('iframe');f.title=PAGES[h];f.allow='clipboard-write; autoplay';f.src=h;$('frame').replaceChildren(f)}
 $('wt').textContent=PAGES[h];$('tab').href=h;D.showModal();document.documentElement.classList.add('lock');history.pushState({tool:1},'')});
