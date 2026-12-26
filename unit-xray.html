@@ -218,6 +218,14 @@ button.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}butt
 .write .col[data-c=C] h2::before{content:"2"}.write .col[data-c=A] h2::before{content:"3"}.write .col[data-c=R] h2::before{content:"4"}
 @media(min-width:1180px){.write .col h2{gap:7px;font-size:clamp(.92rem,1.17vw,1.06rem);letter-spacing:-.02em;white-space:nowrap}}
 #say .mid{display:inline;font-weight:400;font-size:inherit!important;margin:0}@media(max-width:700px){#say .mid{display:none}}
+.card textarea{resize:none;overflow:hidden}.tip2{font-size:.84rem;line-height:1.4;color:var(--navy);margin-top:6px}.card .tip2:empty{display:none}.tip2.full{font-weight:600;border-left:4px solid var(--coral);padding-left:9px}
+@media print{.card textarea{height:auto!important;field-sizing:content}.tip2{display:none}}
+.none2{border:1.5px dashed var(--edge);border-radius:12px;padding:10px 12px;font-size:.9rem;color:var(--ink)}.film .none2{border-color:#ff8a6e;color:#ffd9cf}
+.rtop{display:grid;gap:14px}.rtop>div>p{margin-top:4px}
+.next{background:var(--navy);color:#dbe5fb;border-radius:14px;padding:14px 18px 16px}.next>span{font-weight:600;font-size:.88rem;color:var(--yel)}#rep .next h3{color:#fff;font-size:1.25rem;margin:1px 0 3px}.next p{font-size:.95rem;line-height:1.4}
+.next .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}.next .btn{background:var(--yel);border-color:var(--yel);color:var(--navy);padding:7px 18px;min-height:44px}.next .btn:hover{background:#ffc91c}.next .mini{background:none;color:#fff;border-color:#8fa0d8}.next .mini:hover{background:rgba(255,255,255,.1)}
+@media(min-width:861px){.rtop{grid-template-columns:1fr 1fr;gap:24px;align-items:center}.next{padding:9px 16px 11px}.next .acts{margin-top:7px}.next .btn,.next .mini{min-height:38px;padding:4px 16px}#rep .next h3{font-size:1.15rem}}
+@media print{.next{display:none!important}.rtop{display:block}.rtop p{font-size:10pt;margin-top:2px}}
 /* 3. results */
 #rep>p{max-width:none}
 .grp{--k:var(--coral);--kt:#ffe6df;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -291,7 +299,7 @@ A:["Build a mini water cycle in a jar","Read and discuss two stories about colle
 R:["Jars, warm water and ice","Two short stories about collecting water","Video about ocean animals"],
 L:["G1-C1","G2-C2","G1-A1","G2-A2","G3-A3","A1-R1","A2-R2"]};
 const COLS={G:["What students should learn","Goal","Example: Explain how..."],C:["How you assess it","Assessment","Example: Present..."],A:["What students do","Activity","Example: Investigate..."],R:["What they use","Resource","Example: A map of..."]};
-const PAIRS={G:"CA",C:"G",A:"GR",R:"A"},MAX=6,KEY='unit-xray';
+const PAIRS={G:"CA",C:"G",A:"GR",R:"A"},MAX=10,LEN=300,LONG=120,KEY='unit-xray';
 const clone=o=>JSON.parse(JSON.stringify(o)),blank=()=>({T:"",Y:"",G:["",""],C:["",""],A:["",""],R:["",""],L:[]});
 let gq=null,U=clone(EX),step=1,sel=null,isEx=true,found=[];
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&['G','C','A','R','L'].every(k=>Array.isArray(s[k]))){U=s;isEx=false}}catch(e){}
@@ -308,7 +316,7 @@ function guide(n){const Q=asks();if(!Q.length){gq=null;sel=null;draw();return}gq
 function free(){gq=null;sel=null;draw()}
 function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||''),t);e.type='button';e.onclick=f;D.append(e)};D.textContent='';const on=step===1&&gq!==null;$('help').className=on?'guide':'';$('next').hidden=$('prev').hidden=on;if(!step)$('prev').hidden=true;
  if(step!==1||!ids('G').length)return;
- if(!on){b('Guide me step by step',()=>guide(0));return}
+ if(!on){if(lacks().length===2)b('Add them now',()=>fill('C'),' p');else if(asks().length)b('Guide me step by step',()=>guide(0));return}
  const Q=asks(),last=gq===Q.length-1,S=$('say'),isG=sel[0]==='G',kinds=[ids('A').length&&'teaches it',ids('C').length&&'assesses it'].filter(Boolean).join(', and what ');
  S.textContent='';S.append(`Question ${gq+1} of ${Q.length}`,el('b','',(isG?`${name(sel)}: what ${kinds}?`:`${name(sel)}: what will students use?`)),el('span','',`\u201c${txt(sel)}\u201d`),el('span','',gq?'If nothing fits, go to the next question.':`Click every card that belongs. It turns blue when it's connected. Click it again to undo.`));
  b(last?'Run the X-ray':'Next question',()=>{if(last){go(2);$('steps').scrollIntoView({block:'start'})}else guide(gq+1)},' p');if(gq)b('Back',()=>guide(gq-1));if(!gq)b('Connect without the guide',free)}
@@ -317,15 +325,21 @@ function draw(){
  const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.classList.toggle('write',step===0);B.style.display=step===3?'none':'';B.classList.toggle('ask',step===1&&gq!==null);
  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','w1');s.setAttribute('aria-hidden','true');B.append(s);
  for(const c of"GCAR"){const col=el('div','col');col.dataset.c=c;col.append(el('h2','',COLS[c][0]));
-  if(step===0){U[c].forEach((t,i)=>{const d=el('div','card'),l=el('label'),a=el('textarea');l.style.margin=0;l.append(el('b','',COLS[c][1]+' '+(i+1)));a.value=t;a.maxLength=160;a.placeholder=COLS[c][2];a.oninput=()=>{U[c][i]=a.value;own();save()};l.append(a);d.append(l);
+  if(step===0){U[c].forEach((t,i)=>{const d=el('div','card'),l=el('label'),a=el('textarea');l.style.margin=0;l.append(el('b','',COLS[c][1]+' '+(i+1)));a.value=t;a.maxLength=LEN;a.placeholder=COLS[c][2];const q=el('p','tip2');q.setAttribute('role','status');let cut=false;
+    a.onpaste=e=>{const s=(e.clipboardData||{getData:()=>''}).getData('text');cut=a.value.length-(a.selectionEnd-a.selectionStart)+s.replace(/\r\n/g,'\n').length>LEN};
+    a.oninput=()=>{U[c][i]=a.value;own();save();grow(a);hint(q,a.value,cut);cut=false};hint(q,t,false);l.append(a);d.append(l,q);
     if(U[c].length>1){const x=el('button','x','Remove');x.type='button';x.setAttribute('aria-label','Remove '+COLS[c][1]+' '+(i+1));x.onclick=()=>remove(c,i);d.append(x)}col.append(d)});
-   if(U[c].length<MAX){const a=el('button','mini','Add '+COLS[c][1].toLowerCase());a.type='button';a.onclick=()=>{U[c].push('');own();save();draw();$('board').querySelector(`[data-c=${c}] .card:last-of-type textarea`).focus()};col.append(a)}}
+   if(U[c].length<MAX){const a=el('button','mini','Add '+COLS[c][1].toLowerCase());a.type='button';a.onclick=()=>{U[c].push('');own();save();draw();$('board').querySelector(`[data-c=${c}] .card:last-of-type textarea`).focus()};col.append(a)}else col.append(el('p','tip2',`That's the most this column can hold (${MAX}). Could two of these be joined, or does this unit need splitting?`))}
   else ids(c).forEach(id=>{const k=el(step===1?'button':'div','card');k.id=id;k.append(el('b','',name(id)),document.createTextNode(txt(id)));
    const n=[...PAIRS[c]].flatMap(o=>linked(id,o));k.append(el('small',n.length?'':'none',n.length?'Linked to '+n.map(i=>name(i).replace(' ','\u00a0')).join(', '):'Not linked yet'));
    if(step===1){k.type='button';k.setAttribute('aria-pressed',sel===id);k.onclick=()=>tap(id);if(sel===id)k.classList.add('sel');else if(sel){const ok=goes(sel[0]).includes(c),on=ok&&U.L.includes(key(sel,id));k.classList.add(on?'on':ok?'can':'dim');if(on)k.querySelector('small').textContent='\u2713 Connected to '+name(sel);if(gq!==null){k.disabled=!ok;if(ok)k.setAttribute('aria-pressed',on)}}if(gq!==null&&sel===id)k.disabled=true}
    else if(step>=2&&found.some(f=>f.ids[0]===id))k.classList.add('bad');col.append(k)});
+  if(step&&!ids(c).length)col.append(el('p','none2','Nothing here yet'));
   B.append(col)}
  $('next').textContent=['Next: connect','Run the X-ray','See what to fix','Fix the links'][step];$('prev').hidden=!step;$('rep').hidden=step!==3;meta();talk();helper();wires()}
+/* LONG TEXT: boxes grow, and a gentle tip suggests one idea in each box. Change LEN, LONG and MAX above. */
+function grow(a){const y=$('sc').scrollTop;a.style.height='auto';a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+'px';$('sc').scrollTop=y}
+function hint(q,t,cut){const m=cut?`Only the first ${LEN} characters fit, so the rest was left out. Keep the full text in your own plan.`:t.length>=LEN?`This box is full (${LEN} characters). Shorten it, or use another box.`:t.length>LONG?'Is this more than one idea? Give each its own box, so the X\u2011ray can check it.':'';if(q.textContent!==m)q.textContent=m;q.classList.toggle('full',cut||t.length>=LEN)}
 function meta(){const M=$('meta');M.textContent='';M.className=step?'':'edit';
  if(step){const t=[U.T,U.Y].map(x=>(x||'').trim()).filter(Boolean).join(', ');if(t)M.append(el('h2','',t));return}
  [['T','Unit title (optional)','Example: Water in our community',80],['Y','Grade or year (optional)','Example: Grade 4 or Year 5',30]].forEach(([k,l,p,m])=>{const d=el('div'),b=el('label','',l),i=el('input');b.htmlFor=i.id='m'+k;i.value=U[k]||'';i.placeholder=p;i.maxLength=m;i.autocomplete='off';i.oninput=()=>{U[k]=i.value;own();save()};d.append(b,i);M.append(d)})}
@@ -334,12 +348,13 @@ function remove(c,i){U[c].splice(i,1);const me=c+(i+1);U.L=U.L.filter(l=>!l.spli
 function talk(){const S=$('say');
  if(step===0)S.textContent='Start with the goals, then work from 1 to 4. Write one short idea in each box. Leave out names of students and staff.';
  else if(step===1){if(!ids('G').length)S.textContent='Go back to step 1 and write at least one goal first.';
+  else if(lacks().length===2)S.textContent="There's nothing to connect yet, because you haven't written any assessments or activities. Go back to step 1 and add them from your unit plan.";
   else if(!sel)S.textContent=isEx?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X\u2011ray?':'To connect two cards, click one, then click the other. A line will join them.';
   else S.textContent=name(sel)+' is selected. Now choose the '+{G:'assessments and activities',C:'goals',A:'goals and resources',R:'activities'}[sel[0]]+' that belong with it. Choose a linked card again to unlink it.';
-  if(ids('G').length&&!sel)S.append(el('span','mid',' Goals sit in the middle because assessments and activities both connect to them.'))}
- else if(step===2)S.textContent=found.length?`The orange cards need a closer look. ${found.length} ${found.length===1?'thing':'things'} to check.`:'No broken links found.';else S.textContent=''}
+  if(ids('G').length&&!sel&&lacks().length<2)S.append(el('span','mid',' Goals sit in the middle because assessments and activities both connect to them.'))}
+ else if(step===2)S.textContent=found.some(f=>f.to)?`${found.length} ${found.length===1?'thing':'things'} to check, starting with an empty column.`+(found.some(f=>f.ids.length)?' The orange cards need a closer look too.':''):found.length?`The orange cards need a closer look. ${found.length} ${found.length===1?'thing':'things'} to check.`:'No broken links found.';else S.textContent=''}
 function tap(id){if(gq!==null){if(!goes(sel[0]).includes(id[0]))return;const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else if(!sel)sel=id;else if(sel===id)sel=null;else if(PAIRS[sel[0]].includes(id[0])){const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else sel=id;draw();const f=$(id);if(f)f.focus({preventScroll:true})}
-function wires(){const s=$('board').querySelector('.w1');if(!s||step===0||!s.getClientRects().length)return;s.textContent='';const o=s.getBoundingClientRect();
+function wires(){if(step===0){$('board').querySelectorAll('textarea').forEach(grow);return}const s=$('board').querySelector('.w1');if(!s||step===0||!s.getClientRects().length)return;s.textContent='';const o=s.getBoundingClientRect();
  U.L.forEach(l=>{let[a,b]=l.split('-').map(i=>$(i));if(!a||!b)return;let p=a.getBoundingClientRect(),q=b.getBoundingClientRect();if(p.left>q.left)[p,q]=[q,p];
  const x1=p.right-o.left,y1=p.top+p.height/2-o.top,x2=q.left-o.left,y2=q.top+q.height/2-o.top,m=(x1+x2)/2,e=document.createElementNS(s.namespaceURI,'path');
  e.setAttribute('d',`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);e.setAttribute('fill','none');e.setAttribute('stroke-linecap','round');const on=sel&&l.split('-').includes(sel);
@@ -350,33 +365,52 @@ function wires(){const s=$('board').querySelector('.w1');if(!s||step===0||!s.get
 const RECALL="list name label recall identify match define spell spelling memorise memorize recite copy".split(' ');
 const DEEPER="describe explain summarise summarize discuss classify apply solve demonstrate compare contrast analyse analyze investigate examine evaluate justify argue recommend suggest critique design create compose plan develop".split(' ');
 const verb=(t,L)=>t.toLowerCase().split(/[^a-z]+/).find(w=>L.includes(w));
-function xray(){const F=[],add=(g,i,t,q)=>F.push({g,ids:[].concat(i),t,q});
+/* EMPTY COLUMNS: say it once. to = the column to fill in. */
+const lacks=()=>[...'CA'].filter(c=>!ids(c).length),many={C:'assessments',A:'activities',R:'resources'};
+function xray(){const F=[],add=(g,i,t,q,to)=>F.push({g,ids:[].concat(i),t,q,to}),noC=!ids('C').length,noA=!ids('A').length,noR=!ids('R').length;
+ if(noC&&noA)add(0,[],'No assessments or activities yet','Is this a curriculum overview? Add them from your unit plan, then run the X-ray again.','C');
+ else if(noC)add(0,[],'No assessments yet','How will you know what students learned? Add at least one, then connect it to a goal.','C');
+ else if(noA)add(0,[],'No activities yet','What will students do to reach these goals? Add at least one, then connect it to a goal.','A');
+ if(noR&&!noA)add(1,[],'No resources yet','What will students read, use or look at? If they need nothing, you can ignore this.','R');
  ids('G').forEach(g=>{const c=linked(g,'C'),a=linked(g,'A');
-  if(!c.length&&!a.length)add(0,g,`${name(g)} stands alone`,'Nothing teaches it and nothing assesses it. Does it belong in this unit?');
+  if(noC&&noA);
+  else if(noC){if(!a.length)add(0,g,`${name(g)} has no activity`,'Where do students get to practise it?')}
+  else if(noA){if(!c.length)add(0,g,`${name(g)} is never assessed`,'How will you know that students learned it?')}
+  else if(!c.length&&!a.length)add(0,g,`${name(g)} stands alone`,'Nothing teaches it and nothing assesses it. Does it belong in this unit?');
   else if(!c.length)add(0,g,`${name(g)} is taught but never assessed`,'How will you know that students learned it?');
   else if(!a.length)add(0,g,`${name(g)} is assessed but never taught`,'Where do students get to practise it first?');
   const v=verb(txt(g),DEEPER),r=c.map(k=>verb(txt(k),RECALL));
   if(v&&c.length&&c.every((k,n)=>r[n]&&!verb(txt(k),DEEPER)))add(2,[c[0],g],`${name(c[0])} may be too easy for ${name(g)}`,`The goal asks students to ${v}, but the assessment mostly asks them to ${r[0]==='spelling'?'spell':r[0]}. Would it show you that they can ${v}?`)});
  ids('C').forEach(c=>{if(!linked(c,'G').length)add(0,c,`${name(c)} isn't linked to any goal`,'What does it tell you about their learning?')});
  ids('A').forEach(a=>{if(!linked(a,'G').length)add(0,a,`${name(a)} isn't linked to any goal`,'It may be fun, but what is it for? Link it, change it, or let it go.');
-  else if(!linked(a,'R').length)add(1,a,`${name(a)} has no resource`,'What will students read, use or look at? If it needs nothing, you can ignore this.')});
- ids('R').forEach(r=>{const a=linked(r,'A');if(!a.length)add(1,r,`${name(r)} isn't used`,'Which activity needs it? If none does, you can save the time or money.');
+  else if(!noR&&!linked(a,'R').length)add(1,a,`${name(a)} has no resource`,'What will students read, use or look at? If it needs nothing, you can ignore this.')});
+ if(!noA)ids('R').forEach(r=>{const a=linked(r,'A');if(!a.length)add(1,r,`${name(r)} isn't used`,'Which activity needs it? If none does, you can save the time or money.');
   else if(a.length>2&&a.length>ids('A').length/2)add(1,r,`Most of the unit depends on ${name(r)}`,'What will you do if it is missing or broken that day?')});
  return F.sort((a,b)=>a.g-b.g)}
-function report(){const R=$('rep'),gs=el('div','gs');R.textContent='';const G=ids('G'),ok=G.filter(g=>linked(g,'C').length&&linked(g,'A').some(a=>linked(a,'R').length));
- R.append(el('h2','',found.length?found.length+(found.length===1?' thing':' things')+' to look at':'Every part is connected'));
- R.append(el('p','',`${ok.length} of ${G.length} ${G.length===1?'goal has':'goals have'} a complete chain: an activity, a resource and an assessment.`+(found.length?' Choose one to see it on the map.':' Now ask a colleague if the links make sense to them too.')));
+function report(){const R=$('rep'),gs=el('div','gs'),top=el('div','rtop'),tx=el('div'),nx=nextStep();R.textContent='';const G=ids('G'),ok=G.filter(g=>linked(g,'C').length&&linked(g,'A').some(a=>linked(a,'R').length));
+ tx.append(el('h2','',found.length?found.length+(found.length===1?' thing':' things')+' to look at':'Every part is connected'));
+ tx.append(el('p','',`${ok.length} of ${G.length} ${G.length===1?'goal has':'goals have'} a complete chain: an activity, a resource and an assessment.`+(found.some(f=>f.ids.length)?' Choose a finding to see it on the map.':'')));
+ top.append(tx,nx);R.append(top);
  ["Missing connections","Resources","Level of thinking"].forEach((t,i)=>{const fs=found.filter(f=>f.g===i);if(!fs.length)return;const d=el('div','grp g'+i),h=el('h3','',t);h.append(el('span','',fs.length+(fs.length===1?' finding':' findings')));d.append(h);
-  fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{step=2;draw();f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});gs.append(d)});R.append(gs);
+  fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{if(f.to){fill(f.to);return}step=2;draw();f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});gs.append(d)});R.append(gs);
  const g=el('div','go');if(found.length){const c=el('button','btn','Copy a prompt to fix these');c.type='button';c.onclick=()=>copy(c);g.append(c)}
  const p=el('button','mini','Print or save as PDF');p.type='button';p.onclick=()=>print();g.append(p);R.append(g);const st=el('p','note');st.id='st';st.setAttribute('role','status');R.append(st);
  const y=el('div','bey'),l=el('a','','Read more: Beyond the X\u2011ray');l.href='index.html#beyond';l.target='_top';y.append(el('p','','The X\u2011ray checks the connections. The next step is to examine the bigger picture.'),l);R.append(y)}
+/* NEXT STEP: one clear action at the top of the results */
+let after=null;
+function fill(c){go(0);const a=$('board').querySelector(`[data-c=${c}] textarea`);if(a){a.focus({preventScroll:true});a.scrollIntoView({block:'center'})}}
+function nextStep(){const B=el('div','next'),e=found.find(f=>f.to&&f.to!=='R'),f=found[0],L=U.L.some(l=>l.split('-').every(txt)),go1=()=>{go(1);$('steps').scrollIntoView({block:'nearest'})};let t,q,acts;
+ if(e){const m=lacks().map(c=>many[c]).join(' and ');t=`Add your ${m}`;q=lacks().length===2?'You have goals, but nothing to connect them to yet. A curriculum overview often looks like this. The rest is usually in the unit or lesson plan.':`Then connect ${lacks()[0]==='C'?'each one to a goal':'them to your goals'} and run the X-ray again.`;acts=[['Write them now',()=>fill(e.to)]]}
+ else if(!L){t='Connect your cards';q="Everything is written, but nothing is connected yet. The guide asks one question at a time.";acts=[['Guide me step by step',()=>{go1();guide(0)}]]}
+ else if(f){t=(f.g?'Main links are in place. Look at this: ':'Start here: ')+f.t;q='Did you forget a link, or is something missing from the unit?';if(f.g===2)q='Would a different assessment show more?';if(f.to){t='Add your resources, if you need any';q=f.q}acts=f.to?[['Write them now',()=>fill(f.to)]]:f.g===2?[['Change what I wrote',()=>fill('C')]]:[['Connect cards',go1],['Write something new',()=>fill(f.ids[0][0]==='G'?(linked(f.ids[0],'C').length?'A':'C'):f.ids[0][0]==='A'&&f.g?'R':f.ids[0][0]==='R'?'A':'G')]]}
+ else{t='Share it with a colleague';q='Every part is connected. Ask if the links make sense to them too.';acts=[['Print or save as PDF',()=>print()]]}
+ after=acts[0];B.append(el('span','','Next step'),el('h3','',t),el('p','',q));const d=el('div','acts');acts.forEach(([l,g],i)=>{const b=el('button',i?'mini':'btn',l);b.type='button';b.onclick=g;d.append(b)});B.append(d);if(step===3)$('next').textContent=after[0];return B}
 function prompt_(){const sec=c=>COLS[c][0]+':\n'+(ids(c).map(i=>`- ${name(i)}: ${txt(i)}`).join('\n')||'- none');
  return `You are helping me improve a unit plan. Here is my unit${[U.T,U.Y].filter(x=>(x||'').trim()).length?': '+[U.T,U.Y].filter(x=>(x||'').trim()).join(', '):''}.\n\n${[..."GCAR"].map(sec).join('\n\n')}\n\nLinks I made:\n${U.L.map(l=>l.split('-')).filter(p=>p.every(txt)).map(p=>'- '+p.map(name).join(' and ')).join('\n')||'- none'}\n\nGaps I found:\n${found.map(f=>'- '+f.t).join('\n')}\n\nFor each gap, give me two simple ways to fix it and say which parts of the unit would change. Suggest removing something when that is the better answer. Ask me about ${(U.Y||'').trim()?'':'the grade, '}the time and the materials I have before you start. Don't rewrite my unit. I will decide what to change.`}
 async function copy(){const s=prompt_();let ok=true;try{await navigator.clipboard.writeText(s)}catch(e){const a=el('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('st').textContent=ok?'Prompt copied. Paste it into ChatGPT, Claude, Gemini or Copilot.':'Your browser blocked copying. Try again in another browser.'}
 function go(n){sel=null;if(n===2&&!ids('G').length)n=1;const was=step;step=n;gq=null;found=n>=2?xray():[];draw();$('sc').scrollTop=0;if(n===1&&was===0&&!isEx)guide(0);if(n>=2)report();if(n===2&&was!==3){const s=el('div','scan');$('board').append(s);setTimeout(()=>s.remove(),1500)}}
 [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>b.onclick=()=>go(i));
-$('next').onclick=()=>{go([1,2,3,1][step]);$('steps').scrollIntoView({block:'nearest'})};
+$('next').onclick=()=>{if(step===3&&after){after[1]();return}go([1,2,3,1][step]);$('steps').scrollIntoView({block:'nearest'})};
 $('prev').onclick=()=>go(step-1);
 $('own').onclick=()=>{if(!isEx&&U.G.some(t=>t.trim())&&$('own').dataset.sure!=='1'){$('own').dataset.sure='1';$('own').textContent='Clear my unit? Click again';setTimeout(()=>{$('own').dataset.sure='';$('own').textContent='Start my own unit'},4000);return}$('own').dataset.sure='';$('own').textContent='Start my own unit';U=blank();isEx=false;save();go(0);$('mT').focus()};
 $('ex').onclick=()=>{U=clone(EX);isEx=true;go(1)};
