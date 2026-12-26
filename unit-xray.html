@@ -164,7 +164,7 @@ main{padding:26px 0 96px}
 @media(max-width:860px){.head{grid-template-columns:1fr}.head #bot{display:none}.head h1{font-size:2.9rem}nav b{flex-basis:auto}#say b{font-size:1.2rem}}
 main{max-width:1240px;margin:auto;padding:18px 28px 0}.bar2{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:11px 0;margin-top:18px;display:flex;gap:18px;align-items:center}.priv{margin:0;flex:1;font-size:.88rem;line-height:1.4;max-width:none}#nav2{display:flex;gap:10px}#nav2 .btn{padding:10px 20px;min-height:46px}
 #rep .gs{display:block}
-@media(min-width:861px) and (min-height:540px){
+@media(min-width:861px) and (min-height:600px){
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}body>.w{width:100%;max-width:1240px;flex:none}nav{padding:10px 0}.home,.head #bot{display:none}
 .head{grid-template-columns:auto 1fr 1fr;gap:28px;padding:2px 0 6px}.head>div{display:contents}.head h1{font-size:2.2rem}.head p{margin:0;max-width:none;font-size:.95rem;line-height:1.45;align-self:center}#say{text-wrap:pretty}.head p.any{margin:0;font-size:.95rem}html.framed .head{grid-template-columns:1fr 1fr;padding:12px 0 0}html.framed .head h1{display:none}
 main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-top:12px}
@@ -176,10 +176,86 @@ main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-t
 #rep{margin:0}#rep h2{font-size:1.8rem}#rep>p{margin-top:2px}#rep .gs{columns:2;column-gap:52px}.grp{break-inside:avoid;margin:0;padding-top:16px}.grp h3{font-size:1.15rem;padding-bottom:4px}.f{padding:9px 0;font-size:.97rem;line-height:1.4}.f strong{font-size:1.02rem}#rep .go{margin-top:20px}
 .bar2{margin-top:0}
 }
-@media(min-width:861px) and (min-height:540px) and (max-height:660px){.board{padding:9px 16px 11px}.col{gap:6px}.card{padding:5px 10px;font-size:.88rem;line-height:1.3}#help{margin:6px 0}#meta:not(.edit){display:none}.f{padding:6px 0}#rep .go{margin-top:12px}}
+@media(min-width:861px) and (min-height:600px) and (max-height:660px){.board{padding:9px 16px 11px}.col{gap:6px}.card{padding:5px 10px;font-size:.88rem;line-height:1.3}#help{margin:6px 0}#meta:not(.edit){display:none}.f{padding:6px 0}#rep .go{margin-top:12px}}
 @media(max-width:860px){.bar2{flex-wrap:wrap}.priv{flex-basis:100%;order:2}#nav2{width:100%;justify-content:space-between}main{padding:18px 22px 0}}
 @media print{nav,.head,.bar2{display:none!important}body,main,#sc{height:auto!important;overflow:visible!important;display:block!important}#board,#rep{display:block!important}#board{display:grid!important}}
 html.framed nav,html.framed .home,html.framed .fb{display:none}html.framed .pr{margin-top:22px}
+/* VISUAL POLISH, 26 Dec 2026: appearance only. The checks, data and saving are not touched here. */
+.col[data-c=G]{--edge:#b48a12}.col[data-c=C]{--edge:#d8654d}.col[data-c=A]{--edge:#2f9479}.col[data-c=R]{--edge:#7d69cc}
+/* 1. progress */
+.prog{display:flex;align-items:center}
+.prog button{display:flex;align-items:center;gap:9px;border-color:transparent;border-radius:99px;padding:5px 6px;min-height:44px;color:var(--ink);background:none}
+.prog button+button{margin-left:30px;position:relative}.prog button+button::before{content:"";position:absolute;right:calc(100% + 5px);top:50%;width:20px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--line)}
+.prog i{font:700 1rem/1 Bricolage,sans-serif;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #8c99bd;background:#fff;color:var(--navy)}
+.prog button:hover{background:var(--mist)}
+.prog .done{color:var(--navy)}.prog .done i{background:var(--navy);border-color:var(--navy);color:#fff}
+.prog .done+button::before{background:var(--navy)}
+.prog button[aria-pressed=true]{padding-right:15px;background:var(--navy);border-color:var(--navy);color:#fff}.prog button[aria-pressed=true] i{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.mini:hover,.btn.o:hover{background:var(--mist)}#gd .p:hover{background:#ffc91c}
+/* 2. board */
+.col h2{display:flex;align-items:center;gap:9px;padding-bottom:3px}.col h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--edge);flex:none}
+.card,.card.can,.card.on{border:1.5px solid var(--edge)}
+.card{border-radius:12px;padding:11px 14px 12px;transition:box-shadow .15s,opacity .15s}
+.card b{color:var(--navy);margin-bottom:2px}
+.card small{opacity:1;color:var(--ink);margin-top:6px;display:flex;align-items:baseline;gap:6px}
+.card small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy);flex:none}
+.card small.none::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+button.card:not(:disabled):hover{box-shadow:0 0 0 1.5px var(--edge),0 10px 20px -12px rgba(19,32,94,.5)}
+.card.dim{opacity:.55}
+.card.can{border-style:dashed;background:#fff!important}
+button.card.on,button.card.on[aria-pressed=true]{background:#dce8ff!important;border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.card.on small{color:var(--navy)}.card.on small::before{display:none}
+button.card.sel{border-color:var(--navy);outline:0;box-shadow:0 0 0 1.5px var(--navy),0 0 0 6px var(--yel),0 16px 28px -12px rgba(19,32,94,.5)}
+button.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}button.card.sel:focus-visible{outline-offset:7px}
+.card textarea{border-radius:8px}
+.film .col h2::before{background:#5ef0ff}
+.film .card{border-color:rgba(94,240,255,.6)}.film .card b{color:inherit}.film .card small{color:#cfe0ff}.film .card small::before{background:#5ef0ff}.film .card small.none::before{background:none;box-shadow:inset 0 0 0 1.5px #cfe0ff}
+.film .card.bad{border-color:#ff8a6e;box-shadow:0 0 0 1px #ff8a6e,0 0 18px rgba(255,107,74,.45)}.film .card.bad small{color:#ffd9cf}.film .card.bad small.none::before{box-shadow:inset 0 0 0 1.5px #ffb3a0}
+.film .card.look{outline:4px solid var(--yel);outline-offset:3px}
+/* 3. results */
+#rep>p{max-width:none}
+.grp{--k:var(--coral);--kt:#ffe6df;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.grp.g1{--k:#7d69cc;--kt:#ece6fd}.grp.g2{--k:var(--yel);--kt:#fff3c4}
+.grp h3{display:flex;align-items:center;gap:12px;margin:0;padding:11px 18px;border:0;border-left:6px solid var(--k);background:var(--kt)}
+.grp h3 span{margin-left:auto;font:600 .92rem/1 Inter,sans-serif;letter-spacing:0;background:#fff;border-radius:99px;padding:6px 11px;white-space:nowrap}
+.f{position:relative;border-bottom:0;border-top:1px solid var(--line);padding:13px 46px 13px 24px}.grp h3+.f{border-top:0}
+.f::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--navy);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.f:hover{background:var(--mist)}.f:focus-visible{outline-offset:-4px}
+#rep .go{gap:12px}#rep .go>*{min-height:46px;padding:9px 20px}#rep .note:empty{display:none}#rep .note{font-weight:600;color:var(--navy);margin-top:10px}
+/* 4 to 6. spacing and screen sizes */
+#meta.edit>div{min-width:0}#meta input{min-width:0}
+#nav2:not(:has(button:not([hidden]))){display:none}
+@media(min-width:861px) and (min-height:600px){
+.prog button{min-height:40px;padding:3px 6px 3px 4px}.prog i{width:30px;height:30px;font-size:.98rem}
+.board{padding:11px 16px 14px;gap:42px}.col{gap:8px}.col h2{padding-bottom:0}.card{padding:6px 12px 7px;line-height:1.32}.card small{margin-top:2px;font-size:.78rem}#help{margin:6px 0}#meta h2{margin-bottom:5px}.card:has(textarea){padding:6px 10px 9px}
+#sc{padding:4px 6px 6px}#rep h2{font-size:1.6rem}#gd{flex:none}
+#rep .gs{columns:2;column-gap:24px;margin-top:10px}#rep .gs:not(:has(.grp+.grp)){columns:1}.grp{padding-top:0;margin:0 0 12px}.grp h3{padding:7px 16px}.f{padding:7px 44px 8px 22px;line-height:1.35}#rep .go{margin-top:2px}#rep .go>*{min-height:42px;padding:7px 18px}.bey{margin-top:12px}
+}
+@media(min-width:861px) and (max-width:1080px) and (min-height:600px){.head{gap:20px}.board{gap:32px;padding:14px}.steps{gap:8px}.prog button+button{margin-left:20px}.prog button+button::before{width:12px;right:calc(100% + 3px)}.steps .mini{padding:6px 10px;font-size:.88rem}.col h2{font-size:1rem}}
+@media(min-width:861px) and (min-height:600px) and (max-height:660px){.head p{line-height:1.35}.board{padding:10px 16px 12px}.col{gap:7px}.card{padding:5px 11px 6px}.card small{margin-top:2px}.f{padding:7px 44px 7px 22px}#rep .go{margin-top:2px}}
+@media(min-width:861px) and (min-height:600px) and (max-height:700px){body:has(#help.guide) .head{display:none}}
+@media(min-width:701px) and (max-width:860px){.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:18px 14px 20px}.board svg.w1{display:block}.col[data-c=C]{order:1!important}.col[data-c=G]{order:2!important}.col[data-c=A]{order:3!important}.col[data-c=R]{order:4!important}.col h2{font-size:1rem;min-height:2.6em;align-items:flex-start}.col h2::before{margin-top:4px}.ask .col:not(:has(.card:not(.dim))){display:flex}.ask .card.dim{display:block}.card{font-size:.9rem;padding:9px 10px 10px}.card .x{position:static;display:block;padding:8px 0 0}}
+@media(max-width:860px){
+.bar2{display:contents}.priv{margin:22px 0 14px}#nav2{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 0}
+.prog{flex:1 0 100%}.prog button,.prog button+button{flex:1;margin:0;padding:6px 2px;flex-direction:column;gap:5px;border:0;border-radius:12px;font-size:.92rem;position:relative}
+.prog button+button::before{right:calc(50% + 20px);top:22px;width:calc(100% - 40px);height:3px}
+.prog button[aria-pressed=true],.prog button[aria-pressed=true]:hover{background:none;color:var(--navy);font-weight:700}.prog button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--navy)}
+.prog button:hover{background:none}
+.steps .sp{display:none}.steps{gap:12px 10px}.steps .mini{flex:1;font-size:.95rem;padding:8px 6px}
+.board{box-shadow:none}#say{min-height:0}
+.grp{margin-top:18px}.grp h3{font-size:1.2rem;padding:10px 14px}.f{padding-left:20px}#rep{margin-top:22px}
+}
+@media(max-width:480px){.grp h3{flex-wrap:wrap;gap:4px 10px}#rep .go>*{width:100%}#gd .mini{flex:1 1 auto}main,.w{padding-left:18px!important;padding-right:18px!important}}
+@media(prefers-reduced-motion:reduce){.scan{display:none}.card{transition:none}}
+/* 7. print */
+@media print{
+.prog,.f::after,.note,dialog{display:none!important}
+.board{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;border:0;border-radius:0;overflow:visible;padding:2px!important;gap:12px!important}#meta h2{font-size:15pt}#rep{margin-top:12px!important}#rep h2{font-size:15pt}#rep>p{font-size:10pt;margin-top:2px}
+.board .col{display:flex!important;gap:6px}.board .col[data-c=C]{order:1!important}.board .col[data-c=G]{order:2!important}.board .col[data-c=A]{order:3!important}.board .col[data-c=R]{order:4!important}
+.board .col h2{color:#13205e;font-size:11pt;min-height:2.4em}.board .col h2::before{display:none}.board .card{display:block!important;opacity:1!important;font-size:9pt;line-height:1.3;padding:5px 8px;outline:0!important}
+.board .card small,.film .card small,.film .card.bad small{color:#36426f}.card small::before{display:none}.card.bad{border:3px dashed #13205e!important}
+#rep .gs{columns:1!important;margin-top:8px}.grp{margin:9px 0 0;break-inside:avoid;overflow:visible;border-radius:0;border-width:1px}.grp h3{background:none;break-after:avoid;font-size:12pt;padding:7px 12px}.grp h3 span{padding:0}.f{padding:5px 14px;font-size:9pt;line-height:1.35}.f strong{font-size:9.5pt}
+}
 </style>
 </head>
 <body>
@@ -190,7 +266,7 @@ html.framed nav,html.framed .home,html.framed .fb{display:none}html.framed .pr{m
 <p class="any">A simple way to examine the connections between learning goals, assessments, activities and resources — before looking deeper into the quality of the unit itself.</p></div>
 <svg id="bot" viewBox="0 -12 300 370" role="img" aria-label="A small friendly robot"><g stroke="#13205e" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(35,88,232)"><rect x="22" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="18" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g transform="rotate(-58,212,232)"><rect x="208" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="282" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g stroke="none"><rect x="112" y="318" width="26" height="34" rx="8" fill="#13205e"/><rect x="162" y="318" width="26" height="34" rx="8" fill="#13205e"/></g><rect x="84" y="196" width="132" height="130" rx="42" fill="#2f6bff" stroke-width="6"/><circle cx="150" cy="262" r="30" fill="#ffd23f" stroke-width="5"/><text x="150" y="272" text-anchor="middle" font-family="Bricolage" font-weight="900" font-size="28" fill="#13205e" stroke="none">AI</text><rect x="34" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="240" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="52" y="42" width="196" height="160" rx="54" fill="#fff" stroke-width="7"/><g stroke="none"><rect x="76" y="66" width="148" height="106" rx="38" fill="#13205e"/><ellipse cx="121" cy="110" rx="15" ry="19" fill="#5ef0ff"/><ellipse cx="179" cy="110" rx="15" ry="19" fill="#5ef0ff"/><circle cx="126" cy="103" r="5" fill="#fff"/><circle cx="184" cy="103" r="5" fill="#fff"/><circle cx="92" cy="150" r="9" fill="#ff9fb0"/><circle cx="208" cy="150" r="9" fill="#ff9fb0"/></g><path d="M124 140Q150 160 176 140" fill="none" stroke="#5ef0ff" stroke-width="7"/><path d="M150 42V18" stroke-width="7"/><circle cx="150" cy="8" r="13" fill="#ffd23f" stroke-width="5"/></g></svg></header></div>
 <main>
-<div class="steps" id="steps"><button type="button">1. Write</button><button type="button">2. Connect</button><button type="button">3. X-ray</button><button type="button">4. Fix</button><span class="sp"></span><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
+<div class="steps" id="steps"><div class="prog" role="group" aria-label="Steps"><button type="button"><i>1</i>Write</button><button type="button"><i>2</i>Connect</button><button type="button"><i>3</i>X&#8209;ray</button><button type="button"><i>4</i>Fix</button></div><span class="sp"></span><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
 <div id="help"><p id="say" role="status"></p><div id="gd"></div></div>
 <div id="sc"><div id="meta"></div>
 <div class="board" id="board"></div>
@@ -231,7 +307,7 @@ function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||'')
  S.textContent='';S.append(`Question ${gq+1} of ${Q.length}`,el('b','',(isG?`${name(sel)}: what ${kinds}?`:`${name(sel)}: what will students use?`)),el('span','',`\u201c${txt(sel)}\u201d`),el('span','',gq?'If nothing fits, go to the next question.':`Click every card that belongs. It turns blue when it's connected. Click it again to undo.`));
  b(last?'Run the X-ray':'Next question',()=>{if(last){go(2);$('steps').scrollIntoView({block:'start'})}else guide(gq+1)},' p');if(gq)b('Back',()=>guide(gq-1));if(!gq)b('Connect without the guide',free)}
 function draw(){
- [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+ [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>{b.setAttribute('aria-pressed',i===step);b.classList.toggle('done',i<step)});
  const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.style.display=step===3?'none':'';B.classList.toggle('ask',step===1&&gq!==null);
  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','w1');s.setAttribute('aria-hidden','true');B.append(s);
  for(const c of"GCAR"){const col=el('div','col');col.dataset.c=c;col.append(el('h2','',COLS[c][0]));
@@ -239,7 +315,7 @@ function draw(){
     if(U[c].length>1){const x=el('button','x','Remove');x.type='button';x.setAttribute('aria-label','Remove '+COLS[c][1]+' '+(i+1));x.onclick=()=>remove(c,i);d.append(x)}col.append(d)});
    if(U[c].length<MAX){const a=el('button','mini','Add '+COLS[c][1].toLowerCase());a.type='button';a.onclick=()=>{U[c].push('');own();save();draw();$('board').querySelector(`[data-c=${c}] .card:last-of-type textarea`).focus()};col.append(a)}}
   else ids(c).forEach(id=>{const k=el(step===1?'button':'div','card');k.id=id;k.append(el('b','',name(id)),document.createTextNode(txt(id)));
-   const n=[...PAIRS[c]].flatMap(o=>linked(id,o));k.append(el('small','',n.length?'Linked to '+n.map(name).join(', '):'Not linked yet'));
+   const n=[...PAIRS[c]].flatMap(o=>linked(id,o));k.append(el('small',n.length?'':'none',n.length?'Linked to '+n.map(i=>name(i).replace(' ','\u00a0')).join(', '):'Not linked yet'));
    if(step===1){k.type='button';k.setAttribute('aria-pressed',sel===id);k.onclick=()=>tap(id);if(sel===id)k.classList.add('sel');else if(sel){const ok=goes(sel[0]).includes(c),on=ok&&U.L.includes(key(sel,id));k.classList.add(on?'on':ok?'can':'dim');if(on)k.querySelector('small').textContent='\u2713 Connected to '+name(sel);if(gq!==null){k.disabled=!ok;if(ok)k.setAttribute('aria-pressed',on)}}if(gq!==null&&sel===id)k.disabled=true}
    else if(step>=2&&found.some(f=>f.ids[0]===id))k.classList.add('bad');col.append(k)});
   B.append(col)}
@@ -260,7 +336,9 @@ function wires(){const s=$('board').querySelector('.w1');if(!s||step===0||!s.get
  U.L.forEach(l=>{let[a,b]=l.split('-').map(i=>$(i));if(!a||!b)return;let p=a.getBoundingClientRect(),q=b.getBoundingClientRect();if(p.left>q.left)[p,q]=[q,p];
  const x1=p.right-o.left,y1=p.top+p.height/2-o.top,x2=q.left-o.left,y2=q.top+q.height/2-o.top,m=(x1+x2)/2,e=document.createElementNS(s.namespaceURI,'path');
  e.setAttribute('d',`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);e.setAttribute('fill','none');e.setAttribute('stroke-linecap','round');const on=sel&&l.split('-').includes(sel);
- e.setAttribute('stroke',step===2?'#5ef0ff':on?'#2f6bff':'#7f8db8');e.setAttribute('stroke-width',on?6:3.5);s.append(e)})}
+ const c=step===2?'#5ef0ff':on?'#2f6bff':'#5f6da3',g=document.createElementNS(s.namespaceURI,'g');
+ e.setAttribute('stroke',c);e.setAttribute('stroke-width',on?5:3);g.append(e);[[x1,y1],[x2,y2]].forEach(([x,y])=>{const d=document.createElementNS(s.namespaceURI,'circle');d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('r',on?7:5);d.setAttribute('fill',c);g.append(d)});
+ if(sel&&!on)g.setAttribute('opacity','.3');if(on)s.append(g);else s.prepend(g)})}
 /* THE CHECKS. Words that only ask students to remember: */
 const RECALL="list name label recall identify match define spell spelling memorise memorize recite copy".split(' ');
 const DEEPER="describe explain summarise summarize discuss classify apply solve demonstrate compare contrast analyse analyze investigate examine evaluate justify argue recommend suggest critique design create compose plan develop".split(' ');
@@ -281,7 +359,7 @@ function xray(){const F=[],add=(g,i,t,q)=>F.push({g,ids:[].concat(i),t,q});
 function report(){const R=$('rep'),gs=el('div','gs');R.textContent='';const G=ids('G'),ok=G.filter(g=>linked(g,'C').length&&linked(g,'A').some(a=>linked(a,'R').length));
  R.append(el('h2','',found.length?found.length+(found.length===1?' thing':' things')+' to look at':'Every part is connected'));
  R.append(el('p','',`${ok.length} of ${G.length} ${G.length===1?'goal has':'goals have'} a complete chain: an activity, a resource and an assessment.`+(found.length?' Choose one to see it on the map.':' Now ask a colleague if the links make sense to them too.')));
- ["Missing connections","Resources","Level of thinking"].forEach((t,i)=>{const fs=found.filter(f=>f.g===i);if(!fs.length)return;const d=el('div','grp');d.append(el('h3','',t));
+ ["Missing connections","Resources","Level of thinking"].forEach((t,i)=>{const fs=found.filter(f=>f.g===i);if(!fs.length)return;const d=el('div','grp g'+i),h=el('h3','',t);h.append(el('span','',fs.length+(fs.length===1?' finding':' findings')));d.append(h);
   fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{step=2;draw();f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});gs.append(d)});R.append(gs);
  const g=el('div','go');if(found.length){const c=el('button','btn','Copy a prompt to fix these');c.type='button';c.onclick=()=>copy(c);g.append(c)}
  const p=el('button','mini','Print or save as PDF');p.type='button';p.onclick=()=>print();g.append(p);R.append(g);const st=el('p','note');st.id='st';st.setAttribute('role','status');R.append(st);
