@@ -226,6 +226,14 @@ button.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}butt
 .next .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}.next .btn{background:var(--yel);border-color:var(--yel);color:var(--navy);padding:7px 18px;min-height:44px}.next .btn:hover{background:#ffc91c}.next .mini{background:none;color:#fff;border-color:#8fa0d8}.next .mini:hover{background:rgba(255,255,255,.1)}
 @media(min-width:861px){.rtop{grid-template-columns:1fr 1fr;gap:24px;align-items:center}.next{padding:9px 16px 11px}.next .acts{margin-top:7px}.next .btn,.next .mini{min-height:38px;padding:4px 16px}#rep .next h3{font-size:1.15rem}}
 @media print{.next{display:none!important}.rtop{display:block}.rtop p{font-size:10pt;margin-top:2px}}
+/* my units */
+.steps #mine{margin-top:0}#saved{font-size:.86rem;color:var(--ink);margin-right:4px}#saved:empty{display:none}
+#lib{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:18px;padding:26px 28px 22px;color:var(--ink);box-shadow:0 40px 90px -20px rgba(8,14,48,.6)}#lib[open]{display:flex;flex-direction:column}#lib::backdrop{background:rgba(13,20,62,.62)}
+#lib h2{font-size:1.7rem}#lib>p{font-size:.97rem;line-height:1.5;margin-top:6px}#units{list-style:none;padding:0;margin:14px 0 0;overflow-y:auto;min-height:60px;border-top:1px solid var(--line)}
+#units li{padding:13px 4px;border-bottom:1px solid var(--line);display:grid;gap:9px}#units li.now{border-left:5px solid var(--yel);padding-left:14px}#units strong{display:block;color:var(--navy);font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}#units span{font-size:.88rem}
+#lib .acts{display:flex;flex-wrap:wrap;gap:8px}#units .mini{min-height:40px;padding:6px 13px;font-size:.92rem}#units .p{background:var(--navy);border-color:var(--navy);color:#fff}
+#lib>.acts{margin-top:14px}#lmsg{font-weight:600;color:var(--navy)}#lmsg:empty{display:none}.lk2{font:600 1em Inter,sans-serif;color:var(--navy);background:none;border:0;text-decoration:underline;padding:8px;cursor:pointer}
+@media(min-width:861px) and (max-width:1200px){#saved{display:none}}@media(max-width:860px){#saved{flex:1 0 100%}.steps .mini{flex:1 1 auto}}@media(max-width:480px){#lib{padding:20px 16px}}
 /* 3. results */
 #rep>p{max-width:none}
 .grp{--k:var(--coral);--kt:#ffe6df;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -280,13 +288,14 @@ button.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}butt
 <p class="any">A simple way to examine the connections between learning goals, assessments, activities and resources — before looking deeper into the quality of the unit itself.</p></div>
 <svg id="bot" viewBox="0 -12 300 370" role="img" aria-label="A small friendly robot"><g stroke="#13205e" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(35,88,232)"><rect x="22" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="18" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g transform="rotate(-58,212,232)"><rect x="208" y="219" width="70" height="28" rx="14" fill="#2f6bff" stroke-width="6"/><circle cx="282" cy="233" r="20" fill="#fff" stroke-width="6"/></g><g stroke="none"><rect x="112" y="318" width="26" height="34" rx="8" fill="#13205e"/><rect x="162" y="318" width="26" height="34" rx="8" fill="#13205e"/></g><rect x="84" y="196" width="132" height="130" rx="42" fill="#2f6bff" stroke-width="6"/><circle cx="150" cy="262" r="30" fill="#ffd23f" stroke-width="5"/><text x="150" y="272" text-anchor="middle" font-family="Bricolage" font-weight="900" font-size="28" fill="#13205e" stroke="none">AI</text><rect x="34" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="240" y="92" width="26" height="58" rx="10" fill="#ff6b4a" stroke-width="5"/><rect x="52" y="42" width="196" height="160" rx="54" fill="#fff" stroke-width="7"/><g stroke="none"><rect x="76" y="66" width="148" height="106" rx="38" fill="#13205e"/><ellipse cx="121" cy="110" rx="15" ry="19" fill="#5ef0ff"/><ellipse cx="179" cy="110" rx="15" ry="19" fill="#5ef0ff"/><circle cx="126" cy="103" r="5" fill="#fff"/><circle cx="184" cy="103" r="5" fill="#fff"/><circle cx="92" cy="150" r="9" fill="#ff9fb0"/><circle cx="208" cy="150" r="9" fill="#ff9fb0"/></g><path d="M124 140Q150 160 176 140" fill="none" stroke="#5ef0ff" stroke-width="7"/><path d="M150 42V18" stroke-width="7"/><circle cx="150" cy="8" r="13" fill="#ffd23f" stroke-width="5"/></g></svg></header></div>
 <main>
-<div class="steps" id="steps"><div class="prog" role="group" aria-label="Steps"><button type="button"><i>1</i>Write</button><button type="button"><i>2</i>Connect</button><button type="button"><i>3</i>X&#8209;ray</button><button type="button"><i>4</i>Fix</button></div><span class="sp"></span><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
+<div class="steps" id="steps"><div class="prog" role="group" aria-label="Steps"><button type="button"><i>1</i>Write</button><button type="button"><i>2</i>Connect</button><button type="button"><i>3</i>X&#8209;ray</button><button type="button"><i>4</i>Fix</button></div><span class="sp"></span><span id="saved" role="status"></span><button type="button" class="mini" id="mine">My units</button><button type="button" class="mini" id="own">Start my own unit</button><button type="button" class="mini" id="ex">Show the example</button></div>
 <div id="help"><p id="say" role="status"></p><div id="gd"></div></div>
 <div id="sc"><div id="meta"></div>
 <div class="board" id="board"></div>
 <section id="rep" style="padding:0" hidden></section></div>
-<div class="bar2"><p class="priv">No login and no AI. Your unit is remembered in this browser only and isn't sent anywhere. The X&#8209;ray checks the links you draw. It doesn't verify curriculum-standard alignment or judge how good a lesson is. You decide.</p><div id="nav2"><button type="button" class="btn o" id="prev">Back</button><button type="button" class="btn y" id="next"></button></div></div>
+<div class="bar2"><p class="priv">No login and no AI. Your units are saved in this browser only and aren't sent anywhere. The X&#8209;ray checks the links you draw. It doesn't verify curriculum-standard alignment or judge how good a lesson is. You decide.</p><div id="nav2"><button type="button" class="btn o" id="prev">Back</button><button type="button" class="btn y" id="next"></button></div></div>
 </main>
+<dialog id="lib" aria-labelledby="lbh"><h2 id="lbh">My units</h2><p>Units save by themselves in this browser, on this device only. Browsers can clear saved data, so save a file of any unit you want to keep or use on another computer.</p><ul id="units"></ul><p id="lmsg" role="status"></p><div class="acts"><button type="button" class="btn" id="lopen">Open a unit file</button><button type="button" class="btn o" id="lclose">Close</button><input type="file" id="lfile" accept=".json,application/json" hidden></div></dialog>
 <dialog id="exam" aria-labelledby="exh"><h2 id="exh">What does the X&#8209;ray examine?</h2><dl class="exam"><div><dt>Goals</dt><dd>Are intended learning goals connected to assessment?</dd></div><div><dt>Assessments</dt><dd>Do assessments connect to what students are expected to learn?</dd></div><div><dt>Activities</dt><dd>Do learning activities contribute to intended goals?</dd></div><div><dt>Resources</dt><dd>Are resources connected to the learning experience?</dd></div></dl><button type="button" class="btn" id="exc">Close</button></dialog>
 <div class="home"><div class="w">Made by Mira San Juan, Practical AI &amp; Systems. <a href="./">See my other tools</a></div></div>
 <script>
@@ -302,8 +311,16 @@ const COLS={G:["What students should learn","Goal","Example: Explain how..."],C:
 const PAIRS={G:"CA",C:"G",A:"GR",R:"A"},MAX=10,LEN=300,LONG=120,KEY='unit-xray';
 const clone=o=>JSON.parse(JSON.stringify(o)),blank=()=>({T:"",Y:"",G:["",""],C:["",""],A:["",""],R:["",""],L:[]});
 let gq=null,U=clone(EX),step=1,sel=null,isEx=true,found=[];
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&['G','C','A','R','L'].every(k=>Array.isArray(s[k]))){U=s;isEx=false}}catch(e){}
-const save=()=>{if(!isEx)try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){}};
+/* MY UNITS. Every unit is kept in this browser under LIB. It is read again before each save, so two open tabs don't lose each other's units. */
+const LIB='unit-xray-units',ok=s=>s&&['G','C','A','R','L'].every(k=>Array.isArray(s[k])&&s[k].every(t=>typeof t==='string'));
+let cur=null,played=false;
+const getLib=()=>{try{const l=JSON.parse(localStorage.getItem(LIB));if(l&&Array.isArray(l.units))return{cur:l.cur,units:l.units.filter(e=>e&&e.id&&ok(e.U))}}catch(e){}return{cur:null,units:[]}};
+const putLib=l=>{try{localStorage.setItem(LIB,JSON.stringify(l));return true}catch(e){return false}};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),hasText=u=>['T','Y'].some(k=>(u[k]||'').trim())||['G','C','A','R'].some(k=>u[k].some(t=>t.trim()));
+{let l=getLib();try{const s=JSON.parse(localStorage.getItem(KEY));if(ok(s)){if(hasText(s)){const id=newId();l.units.unshift({id,at:Date.now(),U:s});l.cur=id}if(putLib(l))localStorage.removeItem(KEY)}}catch(e){}
+ const e=l.units.find(x=>x.id===l.cur);if(e){U=clone(e.U);cur=e.id;isEx=false}}
+function save(){if(isEx)return;if(!cur){if(!hasText(U))return;cur=newId()}const l=getLib(),e={id:cur,at:Date.now(),U:clone(U)},i=l.units.findIndex(x=>x.id===cur);if(i<0)l.units.unshift(e);else l.units[i]=e;l.cur=cur;badge(putLib(l))}
+function badge(good=true){$('saved').textContent=isEx||!cur?'':good?'Saved in this browser':'Not saved. Use "Save to a file".'}
 const txt=id=>(U[id[0]][id.slice(1)-1]||'').trim(),name=id=>COLS[id[0]][1]+' '+id.slice(1);
 const ids=c=>U[c].map((t,i)=>c+(i+1)).filter(txt);
 const key=(a,b)=>"GCAR".indexOf(a[0])<"GCAR".indexOf(b[0])?a+'-'+b:b+'-'+a;
@@ -349,11 +366,11 @@ function talk(){const S=$('say');
  if(step===0)S.textContent='Start with the goals, then work from 1 to 4. Write one short idea in each box. Leave out names of students and staff.';
  else if(step===1){if(!ids('G').length)S.textContent='Go back to step 1 and write at least one goal first.';
   else if(lacks().length===2)S.textContent="There's nothing to connect yet, because you haven't written any assessments or activities. Go back to step 1 and add them from your unit plan.";
-  else if(!sel)S.textContent=isEx?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X\u2011ray?':'To connect two cards, click one, then click the other. A line will join them.';
+  else if(!sel)S.textContent=isEx&&!played?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X\u2011ray?':'To connect two cards, click one, then click the other. A line will join them.';
   else S.textContent=name(sel)+' is selected. Now choose the '+{G:'assessments and activities',C:'goals',A:'goals and resources',R:'activities'}[sel[0]]+' that belong with it. Choose a linked card again to unlink it.';
   if(ids('G').length&&!sel&&lacks().length<2)S.append(el('span','mid',' Goals sit in the middle because assessments and activities both connect to them.'))}
  else if(step===2)S.textContent=found.some(f=>f.to)?`${found.length} ${found.length===1?'thing':'things'} to check, starting with an empty column.`+(found.some(f=>f.ids.length)?' The orange cards need a closer look too.':''):found.length?`The orange cards need a closer look. ${found.length} ${found.length===1?'thing':'things'} to check.`:'No broken links found.';else S.textContent=''}
-function tap(id){if(gq!==null){if(!goes(sel[0]).includes(id[0]))return;const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else if(!sel)sel=id;else if(sel===id)sel=null;else if(PAIRS[sel[0]].includes(id[0])){const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else sel=id;draw();const f=$(id);if(f)f.focus({preventScroll:true})}
+function tap(id){if(gq!==null){if(!goes(sel[0]).includes(id[0]))return;const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];if(isEx)played=true;save()}else if(!sel)sel=id;else if(sel===id)sel=null;else if(PAIRS[sel[0]].includes(id[0])){const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];if(isEx)played=true;save()}else sel=id;draw();const f=$(id);if(f)f.focus({preventScroll:true})}
 function wires(){if(step===0){$('board').querySelectorAll('textarea').forEach(grow);return}const s=$('board').querySelector('.w1');if(!s||step===0||!s.getClientRects().length)return;s.textContent='';const o=s.getBoundingClientRect();
  U.L.forEach(l=>{let[a,b]=l.split('-').map(i=>$(i));if(!a||!b)return;let p=a.getBoundingClientRect(),q=b.getBoundingClientRect();if(p.left>q.left)[p,q]=[q,p];
  const x1=p.right-o.left,y1=p.top+p.height/2-o.top,x2=q.left-o.left,y2=q.top+q.height/2-o.top,m=(x1+x2)/2,e=document.createElementNS(s.namespaceURI,'path');
@@ -394,6 +411,7 @@ function report(){const R=$('rep'),gs=el('div','gs'),top=el('div','rtop'),tx=el(
  ["Missing connections","Resources","Level of thinking"].forEach((t,i)=>{const fs=found.filter(f=>f.g===i);if(!fs.length)return;const d=el('div','grp g'+i),h=el('h3','',t);h.append(el('span','',fs.length+(fs.length===1?' finding':' findings')));d.append(h);
   fs.forEach(f=>{const b=el('button','f');b.type='button';b.append(el('strong','',f.t),document.createTextNode(f.q));b.onclick=()=>{if(f.to){fill(f.to);return}step=2;draw();f.ids.forEach(i=>$(i).classList.add('look'));$(f.ids[0]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.append(b)});gs.append(d)});R.append(gs);
  const g=el('div','go');if(found.length){const c=el('button','btn','Copy a prompt to fix these');c.type='button';c.onclick=()=>copy(c);g.append(c)}
+ const sv=el('button','mini','Save to a file');sv.type='button';sv.onclick=()=>{toFile(U);$('st').textContent='File saved. To open it again, choose My units, then Open a unit file.'};g.append(sv);
  const p=el('button','mini','Print or save as PDF');p.type='button';p.onclick=()=>print();g.append(p);R.append(g);const st=el('p','note');st.id='st';st.setAttribute('role','status');R.append(st);
  const y=el('div','bey'),l=el('a','','Read more: Beyond the X\u2011ray');l.href='index.html#beyond';l.target='_top';y.append(el('p','','The X\u2011ray checks the connections. The next step is to examine the bigger picture.'),l);R.append(y)}
 /* NEXT STEP: one clear action at the top of the results */
@@ -412,8 +430,28 @@ function go(n){sel=null;if(n===2&&!ids('G').length)n=1;const was=step;step=n;gq=
 [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>b.onclick=()=>go(i));
 $('next').onclick=()=>{if(step===3&&after){after[1]();return}go([1,2,3,1][step]);$('steps').scrollIntoView({block:'nearest'})};
 $('prev').onclick=()=>go(step-1);
-$('own').onclick=()=>{if(!isEx&&U.G.some(t=>t.trim())&&$('own').dataset.sure!=='1'){$('own').dataset.sure='1';$('own').textContent='Clear my unit? Click again';setTimeout(()=>{$('own').dataset.sure='';$('own').textContent='Start my own unit'},4000);return}$('own').dataset.sure='';$('own').textContent='Start my own unit';U=blank();isEx=false;save();go(0);$('mT').focus()};
-$('ex').onclick=()=>{U=clone(EX);isEx=true;go(1)};
+$('own').onclick=()=>{const l=getLib();if(l.cur){l.cur=null;putLib(l)}cur=null;U=blank();isEx=false;badge();go(0);$('mT').focus()};
+$('ex').onclick=()=>{U=clone(EX);isEx=true;played=false;cur=null;badge();go(1)};
+/* MY UNITS WINDOW */
+const title=u=>(u.T||'').trim()||((['G','C','A','R'].flatMap(k=>u[k]).find(t=>t.trim())||'Untitled').trim().slice(0,60)),when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function openUnit(id){const l=getLib(),e=l.units.find(x=>x.id===id);if(!e)return;l.cur=id;putLib(l);U=clone(e.U);cur=id;isEx=false;badge();$('lib').close();go(0)}
+function toFile(u){const b=new Blob([JSON.stringify({app:'unit-xray',version:1,unit:u},null,1)],{type:'application/json'}),a=el('a');a.href=URL.createObjectURL(b);a.download=(title(u).replace(/[^\p{L}\p{N}\p{M} _-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'My unit')+' - Unit X-ray.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+function note(t,undo){const m=$('lmsg');m.textContent=t;if(undo){const b=el('button','lk2','Undo');b.type='button';b.onclick=()=>{undo();m.textContent='';shelf()};m.append(' ',b)}}
+function shelf(){const L=$('units'),l=getLib();L.textContent='';if(!l.units.length)L.append(el('li','none3','No saved units yet. Start your own, and it will appear here.'));
+ l.units.sort((a,b)=>b.at-a.at).forEach(e=>{const n=title(e.U),li=el('li',e.id===cur?'now':''),d=el('div'),q=el('div','acts'),b=(t,f,c)=>{const x=el('button',c||'mini',t);x.type='button';x.setAttribute('aria-label',t+': '+n);x.onclick=f;q.append(x)};
+  d.append(el('strong','',n),el('span','',[(e.U.Y||'').trim(),'Changed '+when(e.at),e.id===cur?'Open now':''].filter(Boolean).join(' \u00b7 ')));
+  b(e.id===cur?'Keep editing':'Open',()=>openUnit(e.id),'mini p');b('Save to a file',()=>{toFile(e.U);note('File saved. Look in your Downloads folder.')});
+  b('Make a copy',()=>{const k=getLib(),u=clone(e.U);u.T=(n+' (copy)').slice(0,80);k.units.push({id:newId(),at:Date.now(),U:u});note(putLib(k)?'Copy made.':"This browser isn't saving. Save to a file instead.");shelf()});
+  b('Delete',()=>{const k=getLib(),was=e.id===cur;k.units=k.units.filter(x=>x.id!==e.id);if(k.cur===e.id)k.cur=null;putLib(k);if(was){U=clone(EX);isEx=true;played=false;cur=null;badge();go(1)}shelf();note(`"${n}" deleted.`,()=>{const z=getLib();z.units.push(e);if(was)z.cur=e.id;putLib(z);if(was){U=clone(e.U);cur=e.id;isEx=false;badge();go(0)}})});
+  li.append(d,q);L.append(li)})}
+$('mine').onclick=()=>{note('');shelf();$('lib').showModal()};$('lclose').onclick=()=>$('lib').close();$('lib').onclick=e=>{if(e.target===$('lib'))$('lib').close()};
+$('lopen').onclick=()=>$('lfile').click();
+$('lfile').onchange=async()=>{const f=$('lfile').files[0];$('lfile').value='';if(!f)return;let u=null;try{if(f.size<1e6){const j=JSON.parse(await f.text());u=j&&j.app==='unit-xray'?j.unit:null}}catch(e){}
+ if(!ok(u)){note("That file isn't a Unit X-ray unit. Choose a file that you saved from this tool.");return}
+ const c=blank();c.T=String(u.T||'').slice(0,80);c.Y=String(u.Y||'').slice(0,30);['G','C','A','R'].forEach(k=>{c[k]=u[k].slice(0,MAX).map(t=>t.slice(0,LEN));if(!c[k].length)c[k]=['']});
+ c.L=[...new Set(u.L)].filter(l=>{const m=/^([GCAR])(\d+)-([GCAR])(\d+)$/.exec(l);return m&&['GC','GA','AR'].includes(m[1]+m[3])&&+m[2]>0&&+m[4]>0&&+m[2]<=c[m[1]].length&&+m[4]<=c[m[3]].length});
+ U=c;cur=null;isEx=false;save();badge(getLib().units.some(e=>e.id===cur));$('lib').close();go(0)};
+badge();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&gq===null){sel=null;draw()}});addEventListener('resize',wires);document.fonts.ready.then(wires);
 go(1);
 </script>
