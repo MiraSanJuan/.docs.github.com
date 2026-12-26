@@ -212,6 +212,12 @@ button.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}butt
 .film .card{border-color:rgba(94,240,255,.6)}.film .card b{color:inherit}.film .card small{color:#cfe0ff}.film .card small::before{background:#5ef0ff}.film .card small.none::before{background:none;box-shadow:inset 0 0 0 1.5px #cfe0ff}
 .film .card.bad{border-color:#ff8a6e;box-shadow:0 0 0 1px #ff8a6e,0 0 18px rgba(255,107,74,.45)}.film .card.bad small{color:#ffd9cf}.film .card.bad small.none::before{box-shadow:inset 0 0 0 1.5px #ffb3a0}
 .film .card.look{outline:4px solid var(--yel);outline-offset:3px}
+/* Write step: thinking order, numbered. Connect and X-ray keep goals in the middle so the lines stay clear. */
+.board.write .col[data-c=G]{order:1!important}.board.write .col[data-c=C]{order:2!important}.board.write .col[data-c=A]{order:3!important}.board.write .col[data-c=R]{order:4!important}
+.write .col h2::before{content:"1";width:24px;height:24px;margin:0!important;border-radius:50%;background:var(--tint);border:2px solid var(--edge);display:grid;place-items:center;font:700 .85rem/1 Bricolage,sans-serif;color:var(--navy);letter-spacing:0}
+.write .col[data-c=C] h2::before{content:"2"}.write .col[data-c=A] h2::before{content:"3"}.write .col[data-c=R] h2::before{content:"4"}
+@media(min-width:1180px){.write .col h2{gap:7px;font-size:clamp(.92rem,1.17vw,1.06rem);letter-spacing:-.02em;white-space:nowrap}}
+#say .mid{display:inline;font-weight:400;font-size:inherit!important;margin:0}@media(max-width:700px){#say .mid{display:none}}
 /* 3. results */
 #rep>p{max-width:none}
 .grp{--k:var(--coral);--kt:#ffe6df;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -308,7 +314,7 @@ function helper(){const D=$('gd'),b=(t,f,c)=>{const e=el('button','mini'+(c||'')
  b(last?'Run the X-ray':'Next question',()=>{if(last){go(2);$('steps').scrollIntoView({block:'start'})}else guide(gq+1)},' p');if(gq)b('Back',()=>guide(gq-1));if(!gq)b('Connect without the guide',free)}
 function draw(){
  [...$('steps').querySelectorAll('button:not(.mini)')].forEach((b,i)=>{b.setAttribute('aria-pressed',i===step);b.classList.toggle('done',i<step)});
- const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.style.display=step===3?'none':'';B.classList.toggle('ask',step===1&&gq!==null);
+ const B=$('board');B.textContent='';B.classList.toggle('film',step===2);B.classList.toggle('write',step===0);B.style.display=step===3?'none':'';B.classList.toggle('ask',step===1&&gq!==null);
  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','w1');s.setAttribute('aria-hidden','true');B.append(s);
  for(const c of"GCAR"){const col=el('div','col');col.dataset.c=c;col.append(el('h2','',COLS[c][0]));
   if(step===0){U[c].forEach((t,i)=>{const d=el('div','card'),l=el('label'),a=el('textarea');l.style.margin=0;l.append(el('b','',COLS[c][1]+' '+(i+1)));a.value=t;a.maxLength=160;a.placeholder=COLS[c][2];a.oninput=()=>{U[c][i]=a.value;own();save()};l.append(a);d.append(l);
@@ -326,10 +332,11 @@ function meta(){const M=$('meta');M.textContent='';M.className=step?'':'edit';
 function own(){isEx=false}
 function remove(c,i){U[c].splice(i,1);const me=c+(i+1);U.L=U.L.filter(l=>!l.split('-').includes(me)).map(l=>l.split('-').map(p=>p[0]===c&&+p.slice(1)>i+1?c+(p.slice(1)-1):p).join('-'));own();save();draw()}
 function talk(){const S=$('say');
- if(step===0)S.textContent='Write one idea in each box. Short is fine. Leave out names of students and staff.';
+ if(step===0)S.textContent='Start with the goals, then work from 1 to 4. Write one short idea in each box. Leave out names of students and staff.';
  else if(step===1){if(!ids('G').length)S.textContent='Go back to step 1 and write at least one goal first.';
-  else if(!sel)S.textContent=isEx?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X-ray?':'To connect two cards, click one, then click the other. A line will join them.';
-  else S.textContent=name(sel)+' is selected. Now choose the '+{G:'assessments and activities',C:'goals',A:'goals and resources',R:'activities'}[sel[0]]+' that belong with it. Choose a linked card again to unlink it.'}
+  else if(!sel)S.textContent=isEx?'The lines show which parts belong together. This invented unit has six problems. Can you spot them before you run the X\u2011ray?':'To connect two cards, click one, then click the other. A line will join them.';
+  else S.textContent=name(sel)+' is selected. Now choose the '+{G:'assessments and activities',C:'goals',A:'goals and resources',R:'activities'}[sel[0]]+' that belong with it. Choose a linked card again to unlink it.';
+  if(ids('G').length&&!sel)S.append(el('span','mid',' Goals sit in the middle because assessments and activities both connect to them.'))}
  else if(step===2)S.textContent=found.length?`The orange cards need a closer look. ${found.length} ${found.length===1?'thing':'things'} to check.`:'No broken links found.';else S.textContent=''}
 function tap(id){if(gq!==null){if(!goes(sel[0]).includes(id[0]))return;const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else if(!sel)sel=id;else if(sel===id)sel=null;else if(PAIRS[sel[0]].includes(id[0])){const k=key(sel,id);U.L=U.L.includes(k)?U.L.filter(l=>l!==k):[...U.L,k];own();save()}else sel=id;draw();const f=$(id);if(f)f.focus({preventScroll:true})}
 function wires(){const s=$('board').querySelector('.w1');if(!s||step===0||!s.getClientRects().length)return;s.textContent='';const o=s.getBoundingClientRect();
