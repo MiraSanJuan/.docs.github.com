@@ -123,7 +123,7 @@ body>.w{width:100%;flex:none}nav{padding:10px 0}.fb{display:none}
 .pr{max-width:700px;margin:4px auto 0}.pr text{font-size:22px}html.framed .pr{margin-top:8px}
 main{flex:1;min-height:0;width:100%;padding:8px 28px 0;display:grid;grid-template-columns:262px 1fr;gap:40px}
 #st .L{padding-top:10px;overflow:auto}#st .lead{font-size:1.06rem;margin:12px 0 18px;line-height:1.55}#st .def{margin:0 0 14px;font-size:.98rem}
-#st .R{overflow-y:auto;padding:4px 6px 14px 2px;scrollbar-gutter:stable}#st .R h2{font-size:1.2rem;margin:16px 0 8px}
+#st .R{overflow-y:auto;padding:4px 6px 14px 6px;margin-left:-4px;scrollbar-gutter:stable}#st .R h2{font-size:1.2rem;margin:16px 0 8px}
 .r{padding:8px 0;grid-template-columns:26px 1fr;align-items:center}.r>i{font-size:1.15rem}.r .n{font-size:1.02rem;line-height:1.35}.r .n small{font-size:.88rem;display:inline;margin-left:9px}
 .ch{margin-top:0;gap:6px}.ch button{padding:6px 11px;min-height:38px;font-size:.92rem}
 .r .split{display:grid;grid-template-columns:1fr 338px;gap:4px 16px;align-items:center}.r .split .x{min-width:0}.hint{font-size:.9rem;margin:2px 0 0;line-height:1.4}
@@ -138,6 +138,19 @@ pre{font-size:.9rem;line-height:1.45;padding:12px 16px;max-height:190px;overflow
 @media(max-width:860px){.hide{display:none}.bar2 .in{flex-wrap:wrap;padding:9px 16px}.mid{flex-basis:100%;order:-1}#nav2{margin-left:auto}#nav2 .btn{padding:10px 16px}#on{padding:9px 13px}#st .L{margin-bottom:20px}.row1{flex-wrap:wrap}.row1>div{flex-basis:100%}.r .split .c{margin-top:10px}.r .split .f1{margin-top:12px}}
 @media print{body,main,#st .L,#st .R,pre{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}.bar2,nav,.pr,.go,.fb,.msg,.noprint{display:none!important}main{padding:0;max-width:none}.ba>div{border:1px solid #13205e;background:#fff!important}pre{border:1px solid #13205e;background:#fff}}
 html.framed nav,html.framed .home,html.framed .fb{display:none}html.framed .pr{margin-top:22px}
+.gr{resize:none;overflow:hidden;line-height:1.4}.r .gr{min-height:44px;margin:0}.row1 .gr{margin:0;min-height:50px;padding-top:13px}#st .r+.ch{margin-top:12px}
+@media(min-width:861px) and (min-height:540px){.r .gr{min-height:40px;padding:8px 11px}.r .two{align-items:center}.r .n small{white-space:nowrap}}
+@media print{.gr{height:auto!important;field-sizing:content}}
+.key{margin:0 0 14px;border-top:3px solid var(--yel);padding-top:8px;display:grid;gap:7px;font-size:.93rem;line-height:1.35}.key div{padding:0!important;border:0!important;margin:0!important;display:block!important}.key dt{display:inline!important;font:600 1em Inter,sans-serif!important;letter-spacing:0;color:var(--navy);margin:0}.key dt::after{content:": "}.key dd{display:inline!important;margin:0;font-size:1em}
+.hd{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 0 8px;color:var(--navy)}.hd strong{font-weight:600}.hd span{font-size:.93rem;color:var(--ink)}
+.r.hit{background:#fff3ef}.r.hit>i{color:#c2371a}
+@media(min-width:861px) and (min-height:540px){.r .split:has(.bad){grid-template-columns:1fr 352px}.ch.bad{flex-wrap:nowrap}.ch.bad button{padding:6px 10px;white-space:nowrap}.hd{grid-template-columns:1fr 338px;gap:16px;align-items:end;position:sticky;top:-4px;z-index:2;background:#fff;padding:4px 0 7px 38px}.r.hit{box-shadow:-6px 0 0 #fff3ef,6px 0 0 #fff3ef}.hd:has(+.r .bad){grid-template-columns:1fr 352px}}
+@media(min-width:861px) and (min-height:540px) and (max-height:660px){#st .L:has(.key) h1{font-size:2.05rem;white-space:nowrap}#st .L:has(.key) .lead{font-size:.97rem;line-height:1.42;margin:8px 0 10px}.key{gap:5px;font-size:.87rem;line-height:1.3;margin-bottom:6px}}
+@media(min-width:861px) and (max-width:1040px) and (min-height:540px){.r .split,.r .split:has(.bad),.hd,.hd:has(+.r .bad){grid-template-columns:1fr 196px!important}.ch.bad{flex-wrap:wrap}}
+@media(max-width:860px){.key{grid-template-columns:1fr 1fr;gap:10px 16px}.r.hit{box-shadow:-10px 0 0 #fff3ef,10px 0 0 #fff3ef}}
+@media print{.hd,.key{display:none}}
+/* typing outline: blue, never cut off, never looks like an error */
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -155,7 +168,7 @@ const EX={task:"Getting everyone's answer for a staff lunch",ai:0,priv:'no',dec:
 {a:"Copy the names into a list",w:"Organiser",t:["repeats"],d:"cut",h:""},
 {a:"Ask about food needs separately",w:"Organiser",t:["waits","repeats"],d:"cut",h:""},
 {a:"Order the food",w:"Organiser",t:[],d:"keep",h:""}]};
-const TAG={waits:["Waits","Could it start earlier, or have a closing date?"],repeats:["Repeats","Could it happen only once?"],lost:["Gets lost","Could everything go to one place?"],unclear:["Unclear","Could one person own it, with clear instructions?"]};
+const TAG={waits:["Waiting","Could it start earlier, or have a closing date?"],repeats:["Repeated","Could it happen only once?"],lost:["Gets lost","Could everything go to one place?"],unclear:["Unclear","Could one person own it, with clear instructions?"]};
 const DEC={keep:"Keep",change:"Change",join:"Join",cut:"Cut"};
 const row=()=>({a:"",w:"",t:[],d:"keep",h:""}),fresh=()=>({task:"",ai:null,priv:"",dec:"",first:"",s:[row(),row(),row()]}),KEY='untangle';
 let U=fresh(),at=0,ex=false;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.s))U=s}catch(e){}
@@ -188,8 +201,14 @@ addEventListener('message',e=>{if(e.data==='tool-closed')hush()});addEventListen
 const btn=(t,f,c='btn')=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
 function head(h,lead,term,def){const H=el('h1','',h);H.tabIndex=-1;const p=el('p','lead'),D=el('p','def',def||'');D.hidden=true;
  if(term){const[a,b]=lead.split('*');p.append(a);const T=btn(term,()=>{D.hidden=!D.hidden;T.setAttribute('aria-expanded',!D.hidden)},'term');T.setAttribute('aria-expanded',false);p.append(T,b)}else p.textContent=lead;$('L').append(H,p);if(term)$('L').append(D)}
+/* KEY: what each button means, shown under the instructions. bar(): the question above the buttons */
+function key(o){const d=el('dl','key');for(const k in o){const w=el('div');w.append(el('dt','',k),el('dd','',o[k]));d.append(w)}$('L').append(d)}
+function bar(q,n){const h=el('div','hd');h.append(el('span','',n?`Your steps: ${n} marked`:'Your steps'),el('strong','',q));$('R').append(h)}
 function foot(next,check){const N=btn('',()=>{const e=check&&check();if(e){$('cap').hidden=true;$('msg').textContent=e}else go(at+1)}),[x,y]=next.split(':');N.append(x);if(y)N.append(el('span','hide',':'+y));$('nav2').append(btn('Back',()=>go(at-1),'btn o'),N)}
-function field(l,v,ph,f,id,max=140){const d=el('div'),L=el('label','',l),i=el('input');L.htmlFor=i.id=id;i.value=v;i.placeholder=ph;i.maxLength=max;i.autocomplete='off';i.oninput=()=>{f(i.value);save()};d.append(L,i);return d}
+function field(l,v,ph,f,id,max=200){const d=el('div'),L=el('label','',l),i=el('textarea','gr');i.rows=1;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(id==='task')i.closest('.row1').querySelector('button').click()}};L.htmlFor=i.id=id;i.value=v;i.placeholder=ph;i.maxLength=max;i.autocomplete='off';i.oninput=()=>{if(/[\r\n]/.test(i.value))i.value=i.value.replace(/\s*[\r\n]+\s*/g,' ');f(i.value);save();grow(i);const full=i.value.length>=max;if(full||$('msg').dataset.full){$('msg').textContent=full?`This box is full (${max} characters). Shorten it a little.`:'';$('msg').dataset.full=full?'1':''}};d.append(L,i);return d}
+/* boxes grow with the text, so nothing is hidden */
+function grow(a){const R=$('R'),y=R?R.scrollTop:0;a.style.height='auto';a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+'px';if(R)R.scrollTop=y}
+const growAll=()=>document.querySelectorAll('.gr').forEach(grow);addEventListener('resize',growAll);if(document.fonts)document.fonts.ready.then(growAll);
 function choose(opts,val,f,c='',lab=''){const g=el('div','ch '+c);g.setAttribute('role','group');if(lab)g.setAttribute('aria-label',lab);for(const k in opts){const b=btn(opts[k],()=>{fx('tick');f(k);save();const i=[...g.children].indexOf(b),n=g.dataset.n;draw(true);const G=document.querySelector(`[data-n="${n}"]`);if(G)G.children[i].focus({preventScroll:true})},'');b.setAttribute('aria-pressed',Array.isArray(val)?val.includes(k):val===k);g.append(b)}return g}
 const item=(x,i)=>{const r=el('div','r'),d=el('div','split'),l=el('div','x'),c=el('div','c'),n=el('div','n',x.a);r.append(el('i','',i+1),d);if(x.w.trim())n.append(el('small','',x.w));l.append(n);d.append(l,c);return[r,c,l]};
 const S=[
@@ -203,11 +222,15 @@ const S=[
  U.s.forEach((x,i)=>{const r=el('div','r'),d=el('div'),t=el('div','two');r.append(el('i','',i+1),d);d.append(t);t.append(field('What happens?',x.a,i?'Then...':'First...',v=>x.a=v,'a'+i),field('Who does it?',x.w,'Role',v=>x.w=v,'w'+i,40));if(U.s.length>2){const b=btn('Remove',()=>{U.s.splice(i,1);U.ai=null;save();draw(true)},'lk');b.setAttribute('aria-label','Remove step '+(i+1));t.append(b)}$('R').append(r)});
  if(U.s.length<10){const g=el('div','ch');g.append(btn('Add a step',()=>{U.s.push(row());save();draw(true);$('a'+(U.s.length-1)).focus()},''));$('R').append(g)}
  foot('Next: find the break',()=>steps().length<2?'Write at least two steps, so there is something to untangle.':'')},
-()=>{head('Find the break.','Mark what goes wrong at each step. If a step works well, leave it. You are looking for the *.','bottleneck','A bottleneck is the step that slows everything else down, like a narrow neck on a bottle.');
- steps().forEach((x,i)=>{const[r,d]=item(x,i),c=choose(Object.fromEntries(Object.entries(TAG).map(([k,v])=>[k,v[0]])),x.t,k=>x.t=x.t.includes(k)?x.t.filter(y=>y!==k):[...x.t,k],'bad','Problems at step '+(i+1));c.dataset.n='t'+i;d.append(c);$('R').append(r)});foot('Next: make it simpler')},
-()=>{head('Make it simpler.','Decide what happens to each step. Every * you remove is one less place to get stuck. "Join" means doing it together with the step before.','handover','A handover is when the work passes from one person to another, or from one place to another.');
+()=>{head('Find the break.','For each step, click what goes wrong. If nothing does, leave it. The step that slows everything down is the *.','bottleneck','A bottleneck is the step that slows everything else down, like a narrow neck on a bottle.');
+ key({Waiting:'Someone has to wait','Repeated':'The same work is done more than once','Gets lost':'Emails, papers or answers go missing',Unclear:'Nobody is sure what to do, or who does it'});
+ bar('What goes wrong here?',steps().filter(x=>x.t.length).length);
+ steps().forEach((x,i)=>{const[r,d]=item(x,i),c=choose(Object.fromEntries(Object.entries(TAG).map(([k,v])=>[k,v[0]])),x.t,k=>x.t=x.t.includes(k)?x.t.filter(y=>y!==k):[...x.t,k],'bad','Problems at step '+(i+1));c.dataset.n='t'+i;d.append(c);r.classList.toggle('hit',!!x.t.length);$('R').append(r)});foot('Next: make it simpler')},
+()=>{head('Make it simpler.','Choose one for each step. Start with the ones you marked. Every * you remove is one less place to get stuck.','handover','A handover is when the work passes from one person to another, or from one place to another.');
+ key({Keep:'Leave it as it is',Change:'Do it in a different way',Join:'Do it together with the step before',Cut:'Stop doing it'});
+ bar('What will you do with it?');
  steps().forEach((x,i)=>{const[r,d,l]=item(x,i);const q=x.t.length?x.t.map(t=>TAG[t][1]).join(' '):'No problem marked. Is it still needed?';if(x.d!=='change')l.append(el('p','hint',q));
-  const o={...DEC};if(!i)delete o.join;const c=choose(o,x.d,k=>{x.d=k;U.ai=null},'','Decision for step '+(i+1));c.dataset.n='d'+i;d.append(c);if(x.d==='change'){const f=field('How will it change?',x.h,x.t.length?TAG[x.t[0]][1]:'How will it change?',v=>x.h=v,'h'+i);f.className='f1';l.append(f)}$('R').append(r)});
+  const o={...DEC};if(!i)delete o.join;const c=choose(o,x.d,k=>{x.d=k;U.ai=null},'','Decision for step '+(i+1));c.dataset.n='d'+i;d.append(c);r.classList.toggle('hit',!!x.t.length);if(x.d==='change'){const f=field('How will it change?',x.h,x.t.length?TAG[x.t[0]][1]:'How will it change?',v=>x.h=v,'h'+i);f.className='f1';l.append(f)}$('R').append(r)});
  foot('Next: let AI help',()=>after().length?'':'You have cut every step. Keep at least one.')},
 ()=>{head('Let AI help.','Choose one step that is routine: writing, sorting, summarising or reminding. You will get a * for it.','prompt','A prompt is the instruction you type into an AI tool. Clear instructions give better answers.');
  const A=after(),o={};A.forEach((x,i)=>o['s'+i]=x.t);o.none="None of these. This task doesn't need AI";const c=choose(o,U.ai===null?'':U.ai===-1?'none':'s'+U.ai,k=>U.ai=k==='none'?-1:+k.slice(1),'','Step for AI');c.dataset.n='ai';const sk=el('div','stack');sk.append(c);$('R').append(sk);const Q=el('div','cols');$('R').append(Q);
@@ -222,7 +245,7 @@ const S=[
 function promptText(){const x=after()[U.ai];if(!x)return'';return `Help me with one step of a task at work.\n\nThe task: ${U.task.trim()}\nThe step: ${x.t}${x.w?'\nWho does it: '+x.w:''}${x.p.length?'\nWhat goes wrong now: '+x.p.map(t=>TAG[t][0].toLowerCase()).join(', '):''}\n\nFirst, ask me up to three questions about what I need. Then write a short draft or template that I can use again. Keep it simple and in plain words.${U.priv==='yes'?' Use placeholders such as [name] and [date], because I will not share private details.':''}${U.dec==='yes'?' Do not make any decision about a person. Help me prepare, and I will decide.':' I will check it before I use it.'}`}
 function planText(){return `${U.task.trim()}\n\nBefore:\n${steps().map((x,i)=>`${i+1}. ${x.a}`).join('\n')}\n\nAfter:\n${after().map((x,i)=>`${i+1}. ${x.t}${x.w?` (${x.w})`:''}`).join('\n')}${U.ai>=0?'\n\nWhere AI can help: '+after()[U.ai].t:''}${U.first.trim()?'\n\nFirst change this week: '+U.first.trim():''}`}
 async function copy(t,s,m){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}s.textContent=ok?m:'Your browser blocked copying. Try another browser.'}
-function draw(same){const top=same&&$('R')?$('R').scrollTop:0;$('nav2').textContent='';$('msg').textContent='';if(U.ai!==null&&U.ai>=after().length)U.ai=null;$('st').textContent='';const L=el('div','L'),R=el('div','R');L.id='L';R.id='R';$('st').append(L,R);S[at]();R.scrollTop=top;if(!same){$('st').querySelector('h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}}
+function draw(same){const top=same&&$('R')?$('R').scrollTop:0;$('nav2').textContent='';$('msg').textContent='';if(U.ai!==null&&U.ai>=after().length)U.ai=null;$('st').textContent='';const L=el('div','L'),R=el('div','R');L.id='L';R.id='R';$('st').append(L,R);S[at]();growAll();R.scrollTop=top;if(!same){$('st').querySelector('h1').focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})}}
 function go(n){const fwd=n>at;at=n;draw();move();hush();if(!snd)return;if(fwd)fx(n===5?'chime':'whoosh');if(heard.has(n)){$('cap').hidden=true}else say(n,fwd?(n===5?1100:850):0)}
 at=0;draw();move();document.activeElement.blur();
 </script>
